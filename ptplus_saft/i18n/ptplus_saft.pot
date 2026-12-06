@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ptplus_saft
+#: model:ir.actions.server,name:ptplus_saft.action_l10n_pt_toggle_saft_element_move
+#: model:ir.actions.server,name:ptplus_saft.action_l10n_pt_toggle_saft_element_payment
+msgid "(Un)block SAF-T element"
+msgstr ""
+
+#. module: ptplus_saft
 #: model:mail.template,body_html:ptplus_saft.email_template_partner_saft
 msgid ""
 "<div>\n"
@@ -95,6 +101,18 @@ msgstr ""
 #. module: ptplus_saft
 #: model:ir.model.fields,field_description:ptplus_saft.field_l10n_pt_product_changelog__barcode
 msgid "Barcode"
+msgstr ""
+
+#. module: ptplus_saft
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__account_move__l10n_pt_saft_element_status__blocked
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__account_payment__l10n_pt_saft_element_status__blocked
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__fiscal_document__l10n_pt_saft_element_status__blocked
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_partner_changelog__l10n_pt_saft_element_status__blocked
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_product_changelog__l10n_pt_saft_element_status__blocked
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_saft_element_mixin__l10n_pt_saft_element_status__blocked
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__sale_order__l10n_pt_saft_element_status__blocked
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__stock_picking__l10n_pt_saft_element_status__blocked
+msgid "Blocked"
 msgstr ""
 
 #. module: ptplus_saft
@@ -287,6 +305,8 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_partner_changelog__l10n_pt_saft_element_status__done
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_product_changelog__l10n_pt_saft_element_status__done
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_saft_element_mixin__l10n_pt_saft_element_status__done
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__sale_order__l10n_pt_saft_element_status__done
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__stock_picking__l10n_pt_saft_element_status__done
 #: model_terms:ir.ui.view,arch_db:ptplus_saft.account_saft_import_search
 msgid "Done"
 msgstr ""
@@ -317,6 +337,8 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_partner_changelog__l10n_pt_saft_element_status__error
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_product_changelog__l10n_pt_saft_element_status__error
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_saft_element_mixin__l10n_pt_saft_element_status__error
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__sale_order__l10n_pt_saft_element_status__error
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__stock_picking__l10n_pt_saft_element_status__error
 msgid "Error"
 msgstr ""
 
@@ -648,6 +670,8 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_partner_changelog__l10n_pt_saft_element_status__manual
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_product_changelog__l10n_pt_saft_element_status__manual
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_saft_element_mixin__l10n_pt_saft_element_status__manual
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__sale_order__l10n_pt_saft_element_status__manual
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__stock_picking__l10n_pt_saft_element_status__manual
 msgid "Manual"
 msgstr ""
 
@@ -690,6 +714,8 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_partner_changelog__l10n_pt_saft_element_status__needed
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_product_changelog__l10n_pt_saft_element_status__needed
 #: model:ir.model.fields.selection,name:ptplus_saft.selection__l10n_pt_saft_element_mixin__l10n_pt_saft_element_status__needed
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__sale_order__l10n_pt_saft_element_status__needed
+#: model:ir.model.fields.selection,name:ptplus_saft.selection__stock_picking__l10n_pt_saft_element_status__needed
 msgid "Needed"
 msgstr ""
 
@@ -876,6 +902,12 @@ msgid "Recompute Elements"
 msgstr ""
 
 #. module: ptplus_saft
+#: model:ir.actions.server,name:ptplus_saft.action_l10n_pt_recompute_saft_element_move
+#: model:ir.actions.server,name:ptplus_saft.action_l10n_pt_recompute_saft_element_payment
+msgid "Recompute SAF-T element"
+msgstr ""
+
+#. module: ptplus_saft
 #: model_terms:ir.ui.view,arch_db:ptplus_saft.account_saft_import_tree
 msgid "Record"
 msgstr ""
@@ -1017,6 +1049,13 @@ msgstr ""
 #. module: ptplus_saft
 #: model_terms:ir.ui.view,arch_db:ptplus_saft.account_saft_import_search
 msgid "Search SAF-T PT Import"
+msgstr ""
+
+#. module: ptplus_saft
+#. odoo-python
+#: code:addons/ptplus_saft/models/l10n_pt_saft_element.py:0
+#, python-format
+msgid "Select records that are either all blocked or all unblocked."
 msgstr ""
 
 #. module: ptplus_saft

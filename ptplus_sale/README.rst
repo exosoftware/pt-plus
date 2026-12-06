@@ -33,6 +33,14 @@ Available soon.
 Changelog
 =========
 
+5.1.8 (2026-11-18)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Printing the multi-way sale document for a quotation that was never issued now
+  shows a clear message. Before, it failed with a technical error.
+
 5.1.7 (2026-09-09)
 ~~~~~~~~~~~~~~~~~~
 

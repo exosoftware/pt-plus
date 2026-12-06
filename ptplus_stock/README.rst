@@ -32,6 +32,50 @@ The end-of-year stock reporting is not yet valued.
 Changelog
 =========
 
+5.1.16 (2026-12-04)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- In the document series of transport documents, the Picking Type Filter now
+  only offers active operation types. Before, archived operation types were
+  also listed.
+
+5.1.15 (2026-11-26)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- A transfer with several products, each with its own stock valuation entry,
+  can now be validated as a transport document. Before, the validation failed
+  with a technical error.
+
+5.1.14 (2026-11-18)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Printing the multi-way delivery slip for a transfer that is not an issued
+  transport document, such as a receipt from a vendor or a draft, now shows a
+  clear message. Before, it failed with a technical error.
+
+5.1.13 (2026-10-29)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Printing a delivery slip or transport document in Portuguese no longer
+  fails with an error about the report file name
+
+5.1.12 (2026-10-29)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- The SAF-T now reports, for each line of a transport document, the
+  description written on that line of the document, instead of the product
+  name. The product name is only used when the line has no description
+
 5.1.11 (2026-10-15)
 ~~~~~~~~~~~~~~~~~~~
 

@@ -141,11 +141,32 @@ msgid "Display Name"
 msgstr "Nome a Apresentar"
 
 #. module: ptplus_edi
+#: model_terms:ir.ui.view,arch_db:ptplus_edi.view_account_invoice_filter_edi_pt
+msgid "E-invoice Scheduled"
+msgstr "Fatura eletrónica agendada"
+
+#. module: ptplus_edi
+#: model_terms:ir.ui.view,arch_db:ptplus_edi.res_config_settings_view_form_edi_pt
+msgid ""
+"E-invoices sent to an EDI broker wait for the scheduled action, which sends "
+"them all at once."
+msgstr "As faturas eletrónicas enviadas para um broker EDI aguardam pela ação agendada, que as envia todas de uma vez."
+
+#. module: ptplus_edi
 #: model:ir.model.fields,field_description:ptplus_edi.field_account_bank_statement_line__l10n_pt_edi_cius_broker_id
 #: model:ir.model.fields,field_description:ptplus_edi.field_account_move__l10n_pt_edi_cius_broker_id
 #: model:ir.model.fields,field_description:ptplus_edi.field_account_payment__l10n_pt_edi_cius_broker_id
 msgid "EDI Broker"
 msgstr "Broker EDI"
+
+#. module: ptplus_edi
+#: model:ir.model.fields,help:ptplus_edi.field_account_bank_statement_line__l10n_pt_edi_scheduled_sending_method
+#: model:ir.model.fields,help:ptplus_edi.field_account_move__l10n_pt_edi_scheduled_sending_method
+#: model:ir.model.fields,help:ptplus_edi.field_account_payment__l10n_pt_edi_scheduled_sending_method
+msgid ""
+"EDI broker the e-invoice will be sent to on the next run of the scheduled "
+"action 'PT EDI: Send scheduled e-invoices'."
+msgstr "Broker EDI para o qual a fatura eletrónica será enviada na próxima execução da ação agendada 'PT EDI: Enviar faturas eletrónicas agendadas'."
 
 #. module: ptplus_edi
 #: model:ir.model,name:ptplus_edi.model_account_edi_format
@@ -199,6 +220,14 @@ msgid "Journal Entry"
 msgstr "Lançamento de Diário"
 
 #. module: ptplus_edi
+#: model:ir.model.fields,help:ptplus_edi.field_res_company__l10n_pt_edi_scheduled_sending
+#: model:ir.model.fields,help:ptplus_edi.field_res_config_settings__l10n_pt_edi_scheduled_sending
+msgid ""
+"Keep the e-invoices sent to an EDI broker until the scheduled action 'PT "
+"EDI: Send scheduled e-invoices' runs, instead of sending them right away."
+msgstr "Reter as faturas eletrónicas enviadas para um broker EDI até à execução da ação agendada 'PT EDI: Enviar faturas eletrónicas agendadas', em vez de as enviar de imediato."
+
+#. module: ptplus_edi
 #: model:ir.model.fields,field_description:ptplus_edi.field_account_edi_document____last_update
 #: model:ir.model.fields,field_description:ptplus_edi.field_account_edi_format____last_update
 #: model:ir.model.fields,field_description:ptplus_edi.field_account_edi_xml_cius_pt_211____last_update
@@ -212,6 +241,11 @@ msgid "Last Modified on"
 msgstr "Última Modificação em"
 
 #. module: ptplus_edi
+#: model:ir.actions.server,name:ptplus_edi.ir_cron_l10n_pt_edi_send_scheduled_ir_actions_server
+msgid "PT EDI: Send scheduled e-invoices"
+msgstr "PT EDI: Enviar faturas eletrónicas agendadas"
+
+#. module: ptplus_edi
 #: model_terms:ir.ui.view,arch_db:ptplus_edi.cius_pt_211_InvoiceType
 msgid "QR_CODE"
 msgstr ""
@@ -220,6 +254,20 @@ msgstr ""
 #: model:ir.model,name:ptplus_edi.model_ir_actions_report
 msgid "Report Action"
 msgstr "Ação de Relatório"
+
+#. module: ptplus_edi
+#: model:ir.model.fields,field_description:ptplus_edi.field_account_bank_statement_line__l10n_pt_edi_scheduled_sending_method
+#: model:ir.model.fields,field_description:ptplus_edi.field_account_move__l10n_pt_edi_scheduled_sending_method
+#: model:ir.model.fields,field_description:ptplus_edi.field_account_payment__l10n_pt_edi_scheduled_sending_method
+#: model:ir.model.fields,field_description:ptplus_edi.field_res_company__l10n_pt_edi_scheduled_sending
+#: model:ir.model.fields,field_description:ptplus_edi.field_res_config_settings__l10n_pt_edi_scheduled_sending
+msgid "Scheduled E-invoice Sending"
+msgstr "Envio Agendado de Faturas Eletrónicas"
+
+#. module: ptplus_edi
+#: model_terms:ir.ui.view,arch_db:ptplus_edi.res_config_settings_view_form_edi_pt
+msgid "Set the sending time"
+msgstr "Definir a hora de envio"
 
 #. module: ptplus_edi
 #: code:addons/ptplus_edi/models/account_edi_xml_cius_pt.py:0
@@ -306,10 +354,29 @@ msgid "The field 'Zip Code' is required on the delivery address."
 msgstr "O campo 'Código Postal' é obrigatório no endereço de entrega."
 
 #. module: ptplus_edi
+#. odoo-python
+#: code:addons/ptplus_edi/models/account_move.py:0
+#, python-format
+msgid ""
+"The scheduled e-invoice sending failed and will be retried on the next run: "
+"%s"
+msgstr "O envio agendado da fatura eletrónica falhou e será tentado novamente na próxima execução: %s"
+
+#. module: ptplus_edi
+#: model_terms:ir.ui.view,arch_db:ptplus_edi.view_move_form_edi_pt
+msgid "This e-invoice will be sent"
+msgstr "Esta fatura eletrónica será enviada"
+
+#. module: ptplus_edi
 #: code:addons/ptplus_edi/models/account_edi_xml_cius_pt.py:0
 #, python-format
 msgid "customer"
 msgstr "cliente"
+
+#. module: ptplus_edi
+#: model_terms:ir.ui.view,arch_db:ptplus_edi.view_move_form_edi_pt
+msgid "on the next run of the scheduled sending."
+msgstr "na próxima execução do envio agendado."
 
 #. module: ptplus_edi
 #: code:addons/ptplus_edi/models/account_edi_xml_cius_pt.py:0

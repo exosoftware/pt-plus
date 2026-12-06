@@ -10,7 +10,7 @@
     "author": "Exo Software",
     "website": "https://exosoftware.pt",
     "category": "Localization",
-    "version": "17.0.5.11.1",
+    "version": "17.0.5.11.3",
     "depends": ["ptplus_accounting", "ptplus_expense"],
     # opencv-contrib-python-headless is an OPTIONAL runtime dependency, on
     # purpose not declared in external_dependencies: production databases

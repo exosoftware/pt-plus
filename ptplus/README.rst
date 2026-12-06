@@ -53,6 +53,121 @@ Available soon.
 Changelog
 =========
 
+5.3.2 (2026-11-26)
+~~~~~~~~~~~~~~~~~~
+
+**Improvement**
+
+- The subscription check now also reports the installed apps of the Odoo
+  Community Association (OCA), so that support sees every app Exo maintains
+  in the database
+
+5.3.1 (2026-11-23)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- In a database with several companies, a quotation, invoice or other document
+  of a company without Portuguese invoicing, created while a Portuguese company
+  is the active one, is no longer handled as a Portuguese fiscal document. Before,
+  it could get the document series of the Portuguese company, and printing or
+  confirming it gave an error.
+
+5.3.0 (2026-11-19)
+~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- A cancelled invoice can now be replaced when it was cancelled because of a
+  formal error that changes neither the taxable amount nor the VAT, such as a
+  wrong tax number, address, identification of the customer or supplier, or
+  description (Ofício-Circulado n.º 25120/2026). Customer invoices and vendor
+  bills that are cancelled show the new "Issue Replacement Invoice" button,
+  which creates a copy of the invoice linked to the one it replaces. Correct
+  the wrong details and confirm it. The replacement of an invoice issued from a
+  sales or purchase order stays linked to the order, which remains invoiced.
+- The replacement of a customer invoice keeps the date the goods or services
+  were made available to the customer, which is printed on the invoice. When
+  the option to show this date is off in the Settings, it is switched on.
+- A replacement invoice can only be confirmed with the same products, amounts
+  and taxes as the invoice it replaces: only the descriptions of the lines can
+  change. To change them, use a credit or debit note.
+- The replacement invoice is recorded on its own date. When the invoice it
+  replaces is from an earlier month, the "Issue Replacement Invoice" button
+  first asks accountants whether its income or expense should be recognised on
+  the date of the replaced invoice, and on which accrual account and journal.
+  If so, the accrual entries are created when the replacement invoice is
+  confirmed. Otherwise, the "Recognise on Replaced Invoice Date" button on the
+  confirmed invoice still creates them later. The VAT of the replacement
+  invoice is always declared in the period of the invoice it replaces.
+
+5.2.9 (2026-11-18)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Printing the multi-way invoice or payment receipt for documents that were never
+  issued, such as a vendor bill or a draft, now shows a clear message. Before, it
+  failed with a technical error.
+
+5.2.8 (2026-11-17)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- The QR code and the ATCUD of a receipt now always print right after the table
+  of paid invoices. They followed the first table of the receipt, so a module
+  that adds a table above it could leave them out.
+
+**Improvement**
+
+- New companies print the QR code at the end of the last page by default.
+  Existing companies keep the position set in the settings, where it is now
+  required while Portuguese invoicing is active.
+
+5.2.7 (2026-11-02)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- In a database with several companies, Portuguese invoicing now follows the
+  company the document belongs to, not the active company. Before, a credit
+  note or invoice of a company without Portuguese invoicing, created while a
+  Portuguese company was the active one, was marked as a Portuguese fiscal
+  document, and that mark blocked its confirmation with the error "A document
+  type is required". The opposite case is also fixed: a document of the
+  Portuguese company created while another company is the active one is now
+  always marked as a Portuguese fiscal document.
+
+5.2.6 (2026-10-30)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- An invoice with a combo product on one of its lines can no longer be
+  confirmed. Before, confirming it gave a technical error. The law requires the
+  invoice to name the goods and services sold, so a combo must be invoiced
+  through its products: from a sales order or the point of sale, which already
+  list each product of the combo, or with one line per product.
+
+5.2.5 (2026-10-29)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Printing a payment receipt in Portuguese no longer fails with an error
+  about the report file name
+
+5.2.4 (2026-10-21)
+~~~~~~~~~~~~~~~~~~~
+
+**Improvement**
+
+- New sales tax "IVA 0% EXTRAC. (OBS) (M40)" in the Portuguese chart of
+  accounts, for extra-community sales of other goods and services under
+  reverse charge (exemption reason M40). It reports to field 8 of the
+  Periodic VAT Return and line 44 of Annex L of the IES.
+
 5.2.3 (2026-10-09)
 ~~~~~~~~~~~~~~~~~~~
 

@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.at.gov.pt/schemas/Modelo10" targetNamespace="http://www.at.gov.pt/schemas/Modelo10"
+           elementFormDefault="qualified">
+
+    <xs:include schemaLocation="typesModelo10.xsd" />
+
+    <xs:element name="Modelo10" >
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Rosto">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Quadro01">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Q01C01" type="SF" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Código do Serviço de Finanças</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="Quadro02">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Q02C02" type="NIFType" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>NIF</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="Quadro03">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Q03C03" type="Cat_Anos" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Ano</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="Quadro04">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Q04C01" minOccurs="0" type="ValorType11_2" >
+                                            <xs:annotation>
+                                                <xs:documentation>A – TRABALHO DEPENDENTE</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C02" minOccurs="0" type="ValorType11_2" >
+                                            <xs:annotation>
+                                                <xs:documentation>B – RENDIMENTOS EMPRESARIAIS E PROFISSIONAIS</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C03" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>E – OUTROS RENDIMENTOS DE CAPITAIS (aplicável a 2014 e
+                                                    anos anteriores)</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C04" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>EE - SALDOS CREDORES C/C [Art. 101.º-A, n.º3, alínea
+                                                    a) do CIRS]</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C05" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>F - PREDIAIS</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C06" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>G - INCREMENTOS PATRIMONIAIS</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C07" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>H - PENSÕES</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C08" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>RETENÇÕES DE IRC (Art. 94.º do Código do IRC)</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C09" type="ValorType13_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>SOMA (01 a 03 + 05 a 08)</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C10" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Campo 10.
+
+                                                    RETENÇÕES A TAXAS LIBERATÓRIAS</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C11" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>COMPENSAÇÕES DE IRS/IRC</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C12" type="ValorType13_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>TOTAL (09 + 10 + 04 - 11)</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q04C13" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>RETENÇÃO DA SOBRETAXA (aplicável anos de 2013 a
+                                                    2017)</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="Quadro05">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Q05T01ContribuicoesObrigatoriasTotal" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Contribuições Obrigatórias</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q05T01QuotizacoesSindicaisTotal" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Quotizações Sindicais</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q05T01RendimentosAnoTotal" type="ValorType12_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Rendimentos do Ano</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q05T01RetencaoIRSIRCTotal" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Retenção de IRS/IRC</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q05T01RetencaoSobretaxaTotal" type="ValorType11_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Retenção da Sobretaxa (anos de 2013 a 2017)</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q05T01ValoresRendimentoTotal" type="ValorType12_2" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>ValoresRendimento</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="RostoQ05T01">
+                                            <xs:complexType>
+                                                <xs:complexContent>
+                                                    <xs:extension base="tabela">
+                                                        <xs:sequence>
+                                                            <xs:element name="RostoQ05T01Linha" minOccurs="0"
+                                                                        maxOccurs="unbounded">
+                                                                <xs:complexType>
+                                                                    <xs:complexContent>
+                                                                        <xs:extension base="linha">
+                                                                            <xs:sequence>
+                                                                                <xs:element name="Ano" type="Cat_Anos"
+                                                                                            minOccurs="0">
+                                                                                    <xs:annotation>
+                                                                                        <xs:documentation>Ano</xs:documentation>
+                                                                                    </xs:annotation>
+                                                                                </xs:element>
+                                                                                <xs:element
+                                                                                        name="ContribuicoesObrigatorias"
+                                                                                        type="ValorType11_2"
+                                                                                        minOccurs="0">
+                                                                                    <xs:annotation>
+                                                                                        <xs:documentation>Contribuições
+                                                                                            Obrigatórias</xs:documentation>
+                                                                                    </xs:annotation>
+                                                                                </xs:element>
+                                                                                <xs:element name="LocalRendimento"
+                                                                                            type="Cat_Local_Rendimento"
+                                                                                            minOccurs="0">
+                                                                                    <xs:annotation>
+                                                                                        <xs:documentation>
+                                                                                            Local de Obtenção do Rendimento
+
+                                                                                            C - Continente
+                                                                                            RA - Região Autónoma dos Açores
+                                                                                            RM - Região Autónoma da Madeira
+                                                                                            E - Estrangeiro
+                                                                                        </xs:documentation>
+                                                                                    </xs:annotation>
+                                                                                </xs:element>
+                                                                                <xs:element name="NumeroAnos"
+                                                                                            type="Num_Anos"
+                                                                                            minOccurs="0">
+                                                                                    <xs:annotation>
+                                                                                        <xs:documentation>Nº de Anos</xs:documentation>
+                                                                                    </xs:annotation>
+                                                                                </xs:element>
+                                                                                <xs:element name="QuotizacoesSindicais"
+                                                                                            type="ValorType11_2"
+                                                                                            minOccurs="0">
+                                                                                    <xs:annotation>
+                                                                                        <xs:documentation>Quotizações
+                                                                                            Sindicais</xs:documentation>
+                                                                                    </xs:annotation>
+                                                                                </xs:element>
+                                                                                <xs:element name="RendimentosAno"
+                                                                                            type="ValorType12_2"
+                                                                                            minOccurs="0">
+                                                                                    <xs:annotation>
+                                                                                        <xs:documentation>Rendimentos do
+                                                                                            Ano</xs:documentation>
+                                                                                    </xs:annotation>
+                                                                                </xs:element>
+                                                                                <xs:element name="RetencaoIRSIRC"
+                                                                                            type="ValorType11_2"
+                                                                                            minOccurs="0">
+                                                                                    <xs:annotation>
+                                                                                        <xs:documentation>Retenção de
+                                                                                            IRS/IRC</xs:documentation>
+                                                                                    </xs:annotation>
+                                                                                </xs:element>
+                                                                                <xs:element name="RetencaoSobretaxa"
+                                                                                            type="ValorType11_2"
+                                                                                            minOccurs="0">
+                                                                                    <xs:annotation>
+                                                                                        <xs:documentation>Retenção da
+                                                                                            Sobretaxa (anos de 2013 a
+                                                                                            2017)</xs:documentation>
+                                                                                    </xs:annotation>
+                                                                                </xs:element>
+                                                                                <xs:element name="SujeitoPassivo"
+                                                                                            type="NIFType"
+                                                                                            minOccurs="0">
+                                                                                    <xs:annotation>
+                                                                                        <xs:documentation>Sujeito
+                                                                                            Passivo</xs:documentation>
+                                                                                    </xs:annotation>
+                                                                                </xs:element>
+                                                                                <xs:element name="TipoRendimentos"
+                                                                                            type="Cat_Tipo_Rendimento"
+                                                                                            minOccurs="0">
+                                                                                    <xs:annotation>
+                                                                                        <xs:documentation>Tipo de
+                                                                                            Rendimentos</xs:documentation>
+                                                                                    </xs:annotation>
+                                                                                </xs:element>
+                                                                                <xs:element name="ValoresRendimento"
+                                                                                            type="ValorType12_2"
+                                                                                            minOccurs="0">
+                                                                                    <xs:annotation>
+                                                                                        <xs:documentation>ValoresRendimento</xs:documentation>
+                                                                                    </xs:annotation>
+                                                                                </xs:element>
+                                                                            </xs:sequence>
+                                                                        </xs:extension>
+                                                                    </xs:complexContent>
+                                                                </xs:complexType>
+                                                            </xs:element>
+                                                        </xs:sequence>
+                                                    </xs:extension>
+                                                </xs:complexContent>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="Quadro06">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Q06B01" type="TipoDeclLong" minOccurs="0">
+                                        </xs:element>
+                                        <xs:element name="Q06C03" type="xs:boolean" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Declaração apresentada nos termos da alínea d), nº1, art. 119º do CIRS</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q06C04" type="xs:date" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Data do facto que determinou a obrigação de declarar ou alterar rendimentos já declarados</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="Quadro07">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Q07C01" type="NIFType" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>NIF do Contabilista Certificado</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q07C02" type="NIFType" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Número do Sujeito Passivo ou Representante Legal</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q07C03" type="Cat_Justo_Impedimento" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Facto que determinou o justo impedimento</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q07C04" type="xs:date" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Data da ocorrência do facto</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q07C05" type="xs:date" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Data da cessação do facto</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Q07C06" type="TipoSimNao" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Contabilista Certificado suplente</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="versao" type="xs:decimal" use="required" fixed="1.0"/>
+        </xs:complexType>
+
+    </xs:element>
+
+
+    <xs:complexType name="tabela">
+    </xs:complexType>
+    <xs:complexType name="linha">
+        <xs:attribute name="numero" type="xs:int" use="required"/>
+    </xs:complexType>
+
+</xs:schema>
