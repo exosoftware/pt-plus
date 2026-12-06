@@ -78,7 +78,7 @@
                     name="invisible"
                 >state not in ('sent', 'sale') or fiscal_document_type_code == 'PF'</attribute>
             </xpath>
-            <!-- Add a issue button for quotations -->
+            <!-- Add a issue button for quotations and Pró-formas -->
             <xpath expr="//button[@id='action_confirm']" position="after">
                 <button
                     name="action_quotation_sent"
@@ -118,7 +118,7 @@
             <xpath expr="//button[@name='action_confirm'][1]" position="attributes">
                 <attribute
                     name="invisible"
-                >state != 'sent' or l10n_pt_order_id or fiscal_document_type_code in ['FC', 'CC', 'PF']</attribute>
+                >state != 'sent' or l10n_pt_order_id or l10n_pt_proforma_origin_id or fiscal_document_type_code in ['FC', 'CC']</attribute>
                 <attribute
                     name="context"
                 >{'validate_analytic': True, 'bypass_field_protection': True}</attribute>
@@ -126,7 +126,7 @@
             <xpath expr="//button[@name='action_confirm'][2]" position="attributes">
                 <attribute
                     name="invisible"
-                >state != 'draft' or l10n_pt_order_id or fiscal_document_type_code in ['FC', 'CC', 'PF']</attribute>
+                >state != 'draft' or l10n_pt_order_id or l10n_pt_proforma_origin_id or fiscal_document_type_code in ['FC', 'CC']</attribute>
                 <attribute
                     name="context"
                 >{'validate_analytic': True, 'bypass_field_protection': True}</attribute>
@@ -163,7 +163,7 @@
                             ('section', '=', 'work'),
                             ('type', '!=', 'NE')
                             ]"
-                    readonly="state != 'draft'"
+                    readonly="state != 'draft' or l10n_pt_proforma_origin_id"
                     groups="sale.group_proforma_sales"
                 />
                 <field
@@ -175,7 +175,7 @@
                             ('section', '=', 'work'),
                             ('type', 'not in', ['NE', 'PF'])
                             ]"
-                    readonly="state != 'draft'"
+                    readonly="state != 'draft' or l10n_pt_proforma_origin_id"
                     groups="!sale.group_proforma_sales"
                 />
             </field>

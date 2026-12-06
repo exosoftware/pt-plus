@@ -7,7 +7,7 @@
 
 {
     "name": "Portugal - Partner",
-    "version": "19.0.4.1.1",
+    "version": "19.0.4.1.2",
     "license": "OPL-1",
     "author": "Exo Software",
     "website": "https://exosoftware.pt",

@@ -33,6 +33,56 @@ Available soon.
 Changelog
 =========
 
+5.1.13 (2026-11-30)
+~~~~~~~~~~~~~~~~~~~
+
+**Improvement**
+
+- A Proforma Invoice created from a quotation or an order is now an extra
+  document of that sale: it is only issued, for example for the customer to pay
+  in advance or get it approved, to go with the delivery, or to apply for a bank
+  loan or a grant. It no longer shows the Confirm button and can no longer be
+  invoiced. The quotation is the document confirmed into an order, and the
+  order is delivered and invoiced only once, down payments included.
+- A Proforma Invoice created on its own now works like a quotation: it is
+  issued with the Issue button and waits for the customer's payment or
+  approval. Its confirmation then turns it into an order, which is delivered
+  and invoiced, and the issued Proforma Invoice is kept with its own number.
+  Before, a Proforma Invoice could not be issued without being confirmed, and
+  it was delivered and invoiced as it was.
+
+5.1.12 (2026-11-18)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Printing the multi-way sale document for a quotation that was never issued now
+  shows a clear message. Before, it failed with a technical error.
+
+5.1.11 (2026-11-09)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Quotations and orders with a withholding tax can now be confirmed. Before,
+  the confirmation stopped with an error.
+
+5.1.10 (2026-10-22)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Proforma Invoices can now be confirmed, and then delivered and invoiced.
+  Before, a Proforma Invoice stayed in the sent state with no way to confirm
+  it. A new Proforma Invoice no longer shows the Issue button: the Confirm
+  button issues it and confirms it in one step. Proforma Invoices that were
+  already issued can also be confirmed. A Proforma Invoice created from an
+  order that is already confirmed creates no delivery, because that order
+  already delivers the goods.
+- On the SAF-T file, invoices now reference the sales document they were
+  created from: the order, or the Proforma Invoice when the invoice was
+  created from it.
+
 5.1.9 (2026-09-09)
 ~~~~~~~~~~~~~~~~~~
 

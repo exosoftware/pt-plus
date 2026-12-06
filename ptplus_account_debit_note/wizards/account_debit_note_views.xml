@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_account_debit_note_pt_vat_adjustment" model="ir.ui.view">
+        <field name="name">account.debit.note.form.pt.vat.adjustment</field>
+        <field name="model">account.debit.note</field>
+        <field name="inherit_id" ref="account_debit_note.view_account_debit_note" />
+        <field name="arch" type="xml">
+            <field name="copy_lines" position="before">
+                <field name="l10n_pt_vat_adjustment_available" invisible="1" />
+                <field
+                    name="l10n_pt_vat_adjustment"
+                    invisible="not l10n_pt_vat_adjustment_available"
+                />
+            </field>
+            <field name="copy_lines" position="attributes">
+                <attribute
+                    name="invisible"
+                >move_type in ['in_refund', 'out_refund'] or l10n_pt_vat_adjustment</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -7,7 +7,7 @@
 
 {
     "name": "Portugal - Credit Notes",
-    "version": "19.0.5.0.4",
+    "version": "19.0.5.1.0",
     "license": "OPL-1",
     "author": "Exo Software",
     "website": "https://exosoftware.pt",
@@ -15,6 +15,7 @@
     "depends": ["ptplus", "ptplus_saft"],
     "data": [
         "views/account_move_views.xml",
+        "wizards/account_move_reversal_views.xml",
     ],
     "post_init_hook": "post_init_hook",
     "demo": [],

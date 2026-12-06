@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_partner_form_generix_inherit" model="ir.ui.view">
+        <field name="name">partner.form.generix.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <field name="vat" position="after">
+                <field name="l10n_pt_has_generix" invisible="True" />
+                <button
+                    name="action_recompute_l10n_pt_has_generix"
+                    string="Check Generix"
+                    type="object"
+                    class="btn-primary"
+                    invisible="l10n_pt_has_generix"
+                />
+                <button
+                    name="action_recompute_l10n_pt_has_generix"
+                    title="Reload"
+                    type="object"
+                    icon="fa-repeat"
+                    class="col-lg-1"
+                    invisible="not l10n_pt_has_generix"
+                />
+                <span
+                    class="text-success"
+                    invisible="l10n_pt_has_generix != 'Connected'"
+                >Works with Generix</span>
+                <span
+                    class="text-danger"
+                    invisible="l10n_pt_has_generix != 'NotConnected'"
+                >Doesn't work with Generix</span>
+            </field>
+        </field>
+    </record>
+    <record id="view_partner_property_form" model="ir.ui.view">
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form" />
+        <field name="arch" type="xml">
+            <field name="invoice_edi_format" position="after">
+                <field
+                    name="l10n_pt_edi_net_price"
+                    invisible="invoice_edi_format != 'cius-pt'"
+                />
+            </field>
+        </field>
+    </record>
+    <record id="view_partner_form_gln_generix_inherit" model="ir.ui.view">
+        <field name="name">partner.form.gln.generix.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account_add_gln.view_partner_form_inherit" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//group[@name='misc']/field[@name='global_location_number']"
+                position="attributes"
+            >
+                <attribute name="invisible" />
+            </xpath>
+            <xpath
+                expr="//field[@name='child_ids']/form//field[@name='global_location_number']"
+                position="attributes"
+            >
+                <attribute name="invisible" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

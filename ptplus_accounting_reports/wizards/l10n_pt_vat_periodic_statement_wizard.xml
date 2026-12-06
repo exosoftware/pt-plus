@@ -113,7 +113,7 @@
                         <list create="0" delete="0" edit="0">
                             <field name="code" />
                             <field name="name" />
-                            <field name="amount" sum="Total" />
+                            <field name="amount" />
                             <field name="domain" column_invisible="True" />
                             <button
                                 name="action_view_details"
@@ -199,6 +199,8 @@
                             <field name="norm_id" />
                             <field name="vat_prefix" />
                             <field name="vat_number" />
+                            <field name="period_year" />
+                            <field name="period_month" />
                             <field name="request_number" />
                             <field name="tax_base" sum="Total" />
                             <field name="amount" string="Tax" sum="Total" />

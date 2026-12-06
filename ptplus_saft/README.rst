@@ -32,6 +32,52 @@ Known issues / Roadmap
 Changelog
 =========
 
+4.7.0 (2026-11-12)
+~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- In the SAF-T, the lines of an invoice that replaces another one, cancelled
+  because of a formal error, identify the replaced invoice and its date as
+  their originating document. When a replacement invoice is itself cancelled
+  and replaced, the new one still identifies the invoice first issued.
+
+4.6.0 (2026-11-10)
+~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- A section with "Hide Composition" can now be declared in the SAF-T as the
+  printed invoice and the e-invoice show it: one line per set of taxes, with
+  the section title as description and the total of its lines. Choose the
+  product to declare these lines under in Settings, "Hidden Composition
+  Product". While no product is chosen, the SAF-T declares every line of the
+  section, as before. Invoices, credit notes and debit notes issued after the
+  product is chosen follow this rule.
+
+4.5.4 (2026-10-26)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- A journal entry reset to draft and posted again (for example a vendor bill
+  moved to another date, journal or account) is now reported in the
+  Accounting SAF-T as it was last posted. Before, the SAF-T kept the number,
+  date, journal and accounts of the first posting, and could report two
+  entries with the same identifier or an account that is no longer used, which
+  the Tax Authority validation rejects. Entries posted from now on are also
+  always reported with their final number, never with "/".
+
+4.5.3 (2026-10-26)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- A journal item label or a journal entry reference written on more than one
+  line no longer makes the Accounting SAF-T fail the Tax Authority validation.
+  The line breaks added spaces to the description, which could then exceed the
+  maximum length; the SAF-T now reports such text on a single line.
+
 4.5.2 (2026-10-09)
 ~~~~~~~~~~~~~~~~~~
 
