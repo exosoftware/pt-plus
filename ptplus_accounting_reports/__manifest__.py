@@ -6,7 +6,7 @@
 # pylint: disable=license-allowed, manifest-required-author
 {
     "name": "Portugal - Accounting Reports & Statements",
-    "version": "20.0.1.9.0",
+    "version": "20.0.1.11.0",
     "license": "OPL-1",
     "author": "Exo Software",
     "website": "https://exosoftware.pt",

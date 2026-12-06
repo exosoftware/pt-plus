@@ -62,6 +62,66 @@ Invoicing tab of the partner form. After that, the default journal for the
 partner invoices will be based on that choice.
 
 
+Changelog
+=========
+
+5.3.2 (2026-11-23)
+------------------
+
+**Bugfixes**
+
+- When Generix answered the status of one sent invoice with an error, the
+  scheduled status update stopped at that invoice, and no other invoice got its
+  status updated. That invoice is now skipped until the next run, and the
+  others are updated.
+
+5.3.1 (2026-11-23)
+------------------
+
+**Bugfixes**
+
+- An invoice scheduled to be sent to Generix whose CIUS-PT XML was missing kept
+  failing on every run of the scheduled sending with an unclear error. The XML
+  is now generated again before the invoice is sent; when it cannot be
+  generated, the reason is written on the invoice and the sending is retried on
+  the next run.
+
+5.3.0 (2026-11-20)
+------------------
+
+**Features**
+
+- New Net Prices in E-invoices option on the customer (Invoicing tab, in the
+  Customer Invoices section, shown when the e-invoice format is CIUS-PT). When
+  it is ticked, the lines of the e-invoice carry the unit price with the
+  discount already deducted and no line discount, for customers whose platform
+  does not accept discounts. The line and invoice totals stay the same.
+
+5.2.0 (2026-11-11)
+------------------
+
+**Features**
+
+- When the customer address of the invoice has a GLN, the e-invoice identifies
+  the buyer by that GLN, so each store of a retail chain can be identified by
+  its own GLN. The GLN field of the contact, so far shown only on delivery
+  addresses, is now visible on every contact (Sales & Purchase tab). One GLN
+  per contact serves both purposes: on a store it identifies the buyer, on a
+  delivery address it identifies the place of delivery.
+
+5.1.0 (2026-11-06)
+------------------
+
+**Features**
+
+- Invoices sent to Generix follow the Scheduled E-invoice Sending option of the
+  electronic invoicing settings: when it is ticked, their e-invoice is kept
+  and transmitted to Generix only at the time of the scheduled sending.
+- Installing the module activates the scheduled action that follows up on the
+  e-invoices sent to Generix ("EDI: Perform web services operations"). Odoo
+  ships it archived, so until now it had to be activated by hand, or the
+  status of the e-invoices was never updated.
+
 Credits
 ========
 

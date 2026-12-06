@@ -28,6 +28,27 @@
                         </div>
                     </div>
                 </setting>
+                <setting
+                    id="saft_section_product_setting"
+                    string="Hidden Composition Product"
+                    help="Product declared in the SAF-T for hidden compositions."
+                    invisible="not pt_invoicing"
+                    company_dependent="1"
+                >
+                    <div class="content-group">
+                        <div class="row mt16">
+                            <label
+                                string="Product"
+                                for="l10n_pt_saft_section_product_id"
+                                class="col-lg-3 o_light_label"
+                            />
+                            <field
+                                name="l10n_pt_saft_section_product_id"
+                                domain="[('company_id', 'in', [company_id, False])]"
+                            />
+                        </div>
+                    </div>
+                </setting>
             </xpath>
         </field>
     </record>

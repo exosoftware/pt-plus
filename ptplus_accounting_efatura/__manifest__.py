@@ -10,7 +10,7 @@
     "author": "Exo Software",
     "website": "https://exosoftware.pt",
     "category": "Localization",
-    "version": "20.0.5.18.2",
+    "version": "20.0.5.18.4",
     "depends": ["ptplus", "ptplus_expense"],
     "external_dependencies": {
         "python": ["pymupdf"],

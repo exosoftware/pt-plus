@@ -31,6 +31,29 @@ Known issues / Roadmap
 Changelog
 =========
 
+4.7.0 (2026-11-12)
+~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- In the SAF-T, the lines of an invoice that replaces another one, cancelled
+  because of a formal error, identify the replaced invoice and its date as
+  their originating document. When a replacement invoice is itself cancelled
+  and replaced, the new one still identifies the invoice first issued.
+
+4.6.0 (2026-11-10)
+~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- A section with "Hide Composition" can now be declared in the SAF-T as the
+  printed invoice and the e-invoice show it: one line per set of taxes, with
+  the section title as description and the total of its lines. Choose the
+  product to declare these lines under in Settings, "Hidden Composition
+  Product". While no product is chosen, the SAF-T declares every line of the
+  section, as before. Invoices, credit notes and debit notes issued after the
+  product is chosen follow this rule.
+
 4.5.4 (2026-10-26)
 ~~~~~~~~~~~~~~~~~~
 

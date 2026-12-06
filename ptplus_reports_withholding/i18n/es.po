@@ -277,6 +277,13 @@ msgid "Declaration Type"
 msgstr ""
 
 #. module: ptplus_reports_withholding
+#: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_mixin__details_model
+#: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_q6__details_model
+#: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_q8__details_model
+msgid "Details Model"
+msgstr ""
+
+#. module: ptplus_reports_withholding
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_dataport_log__display_name
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_annual_statement_wizard__display_name
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_annual_statement_wizard_line__display_name
@@ -284,6 +291,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo10_statement_wizard_line_q4__display_name
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo10_statement_wizard_line_q5__display_name
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard__display_name
+#: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_mixin__display_name
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_q6__display_name
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_q7__display_name
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_q8__display_name
@@ -428,6 +436,24 @@ msgid ""
 msgstr ""
 
 #. module: ptplus_reports_withholding
+#. odoo-python
+#: code:addons/ptplus_reports_withholding/wizards/l10n_pt_mod30_statement_wizard.py:0
+msgid "Fill the VAT of the company {company}"
+msgstr ""
+
+#. module: ptplus_reports_withholding
+#. odoo-python
+#: code:addons/ptplus_reports_withholding/wizards/l10n_pt_mod30_statement_wizard.py:0
+msgid "Fill the VAT of the employee {employee}"
+msgstr ""
+
+#. module: ptplus_reports_withholding
+#. odoo-python
+#: code:addons/ptplus_reports_withholding/wizards/l10n_pt_mod30_statement_wizard.py:0
+msgid "Fill the country of the private address of the employee {employee}"
+msgstr ""
+
+#. module: ptplus_reports_withholding
 #: model:ir.model.fields,help:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard__q8_38_total
 msgid "Fills field 38 of the Model. Sum of all values."
 msgstr ""
@@ -471,6 +497,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo10_statement_wizard_line_q4__id
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo10_statement_wizard_line_q5__id
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard__id
+#: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_mixin__id
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_q6__id
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_q7__id
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_q8__id
@@ -758,6 +785,11 @@ msgid "Modelo 30 Statement Wizard"
 msgstr ""
 
 #. module: ptplus_reports_withholding
+#: model:ir.model,name:ptplus_reports_withholding.model_l10n_pt_modelo30_statement_wizard_line_mixin
+msgid "Modelo 30 Statement Wizard Line Mixin"
+msgstr ""
+
+#. module: ptplus_reports_withholding
 #: model:ir.model,name:ptplus_reports_withholding.model_l10n_pt_modelo30_statement_wizard_line_q6
 msgid "Modelo 30 Statement Wizard Line Q6"
 msgstr ""
@@ -880,6 +912,12 @@ msgstr ""
 #. module: ptplus_reports_withholding
 #: model:ir.model.fields,field_description:ptplus_reports_withholding.field_l10n_pt_modelo30_statement_wizard_line_q7__name
 msgid "Payment Slip Number"
+msgstr ""
+
+#. module: ptplus_reports_withholding
+#. odoo-python
+#: code:addons/ptplus_reports_withholding/wizards/l10n_pt_mod30_statement_wizard.py:0
+msgid "Payslips"
 msgstr ""
 
 #. module: ptplus_reports_withholding

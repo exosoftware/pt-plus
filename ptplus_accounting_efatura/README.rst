@@ -79,6 +79,27 @@ Available soon.
 Changelog
 =========
 
+5.18.4 (2026-11-19)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- The synchronization with the Tax Authority no longer stalls on a server
+  with short time limits. Each step of the background work now fits the time
+  limits of the server, whatever they are, also when several companies
+  synchronize at once: it used to run past them, was interrupted, and only
+  carried on with the next hourly run.
+
+5.18.3 (2026-11-03)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Reading the QR code of a PDF no longer says "QR Code Not Detected" when the
+  QR code is there and readable. It happened with PDFs whose images carry a
+  colour profile the PDF reader complains about, such as some invoices
+  prepared for print.
+
 5.18.2 (2026-09-29)
 ~~~~~~~~~~~~~~~~~~~
 

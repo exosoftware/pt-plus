@@ -11,7 +11,7 @@
     "author": "Exo Software",
     "website": "https://exosoftware.pt",
     "category": "Localization",
-    "version": "20.0.5.4.0",
+    "version": "20.0.5.4.1",
     "depends": [
         "account",
         "ptplus",

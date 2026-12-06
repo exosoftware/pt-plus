@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-29 16:29+0000\n"
+"POT-Creation-Date: 2026-11-06 17:44+0000\n"
 "PO-Revision-Date: 2026-05-29 17:43+0100\n"
 "Last-Translator: Pedro Castro Silva <pedrocs@exo.pt>\n"
 "Language-Team: \n"
@@ -18,23 +18,138 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 
 #. module: ptplus_edi_saphety
+#: model:ir.module.module,description:base.module_ptplus_edi_saphety
+msgid ""
+"\n"
+"Portugal - Saphety EDI\n"
+"======================\n"
+"\n"
+"Allows Odoo to electronically transmit CIUS-PT enabled invoices to the\n"
+"Saphety EDI platform in order to have them delivered to your customer.\n"
+"\n"
+"\n"
+"Installation\n"
+"============\n"
+"\n"
+"Just install.\n"
+"\n"
+"Configuration\n"
+"=============\n"
+"\n"
+"Before setting up this module, you'll need to install its base module:\n"
+"Portugal - E-invoicing CIUS-PT.\n"
+"\n"
+"After this module installation you'll see a new option on every sales journal\n"
+"that belongs to a Portuguese company. It's called CIUS-PT (Saphety) and is\n"
+"available on the Electronic Data Interchange section. Set it if you wish to\n"
+"deliver the CIUS-PT XML file to your customers through the Saphety brokerage\n"
+"services. Keep in mind that only one CIUS-PT related option is allowed to be\n"
+"selected.\n"
+"\n"
+"You must insert your Saphety platform credentials on the Saphety EDI zone of\n"
+"the Portugal section on the Invoicing/Accounting settings. For testing purposes,\n"
+"you can use these credentials:\n"
+"\n"
+"- username: sin_api_documentation_user@saphety.com\n"
+"- password: request_password\n"
+"\n"
+"\n"
+"\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"Select a Saphety enabled journal on every invoice you want to transmit to the\n"
+"Saphety broker. After that, just post the invoice as you normally do. Posted\n"
+"invoices will display a note saying they're set to be transmitted to Saphety.\n"
+"\n"
+"An asynchronous multi-step process is then performed automatically by Odoo:\n"
+"\n"
+"* **Request a document submission**: Odoo sends the XML to Saphety and receives\n"
+"  a Request Id. Saphety will then queue the request and have the document\n"
+"  validated to determine if the submission request can be accepted.\n"
+"* **Check for request submission status**: Odoo keeps checking the submission\n"
+"  status until it's Finished. A Document Id will than be received.\n"
+"* **Check for document integration status**: Odoo keeps checking the\n"
+"  integration status until it's Received or Paid (by the customer).\n"
+"\n"
+"Odoo maintains a common cron job for all e-invoicing interactions and these\n"
+"processes are no exception. Each interaction is executed on a cron task. This\n"
+"means that the full workflow can take a few hours to complete, depending on the\n"
+"cron periodicity. If you are in a hurry, you can go to invoice page on the\n"
+"backend and keep clicking on the Send Now link (on the top of page), until the\n"
+"workflow is completed. In either case, you can follow up on the workflow on the\n"
+"EDI Documents separator of the invoice (in developer mode). To see all the\n"
+"details please enable all the Saphety related columns.\n"
+"\n"
+"In complex electronic invoicing scenarios you may wish to set a default broker\n"
+"for each customer. To do that, you can select a Default EDI Format on the\n"
+"Invoicing tab of the partner form. After that, the default journal for the\n"
+"partner invoices will be based on that choice.\n"
+"\n"
+"\n"
+"Changelog\n"
+"=========\n"
+"\n"
+"5.1.0 (2026-11-06)\n"
+"------------------\n"
+"\n"
+"**Features**\n"
+"\n"
+"- Invoices sent to Saphety follow the Scheduled E-invoice Sending option of the\n"
+"  electronic invoicing settings: when it is ticked, their e-invoice is kept\n"
+"  and transmitted to Saphety only at the time of the scheduled sending.\n"
+"- Installing the module activates the scheduled action that follows up on the\n"
+"  e-invoices sent to Saphety (\"EDI: Perform web services operations\"). Odoo\n"
+"  ships it archived, so until now it had to be activated by hand, or the\n"
+"  status of the e-invoices was never updated.\n"
+"\n"
+"Credits\n"
+"========\n"
+"\n"
+"Contributors\n"
+"------------\n"
+"\n"
+"* `Exo Software <https://exosoftware.pt>`_:\n"
+"\n"
+"  * Pedro Castro Silva\n"
+"  * André Leite\n"
+"  * Diogo Pereira\n"
+"  * João Costa\n"
+"\n"
+"Maintainer\n"
+"----------\n"
+"\n"
+"This module is maintained by Exo Software, Lda.\n"
+"\n"
+".. image:: https://exosoftware.pt/logo.png\n"
+"   :alt: Exo Software\n"
+"   :target: https://exosoftware.pt\n"
+"   :width: 100px\n"
+msgstr ""
+
+#. module: ptplus_edi_saphety
 #: model_terms:ir.ui.view,arch_db:ptplus_edi_saphety.view_partner_form_saphety_inherit
 msgid ""
-"<span class=\"text-success\" invisible=\"l10n_pt_has_saphety != "
-"'Connected'\">Works with Sovos/Saphety</span>\n"
-"                <span class=\"text-danger\" invisible=\"l10n_pt_has_saphety !"
-"= 'NotConnected'\">Doesn't work with Sovos/Saphety</span>"
+"<span class=\"text-success\" invisible=\"l10n_pt_has_saphety != 'Connected'\">Works with Sovos/Saphety</span>\n"
+"                <span class=\"text-danger\" invisible=\"l10n_pt_has_saphety != 'NotConnected'\">Doesn't work with Sovos/Saphety</span>"
 msgstr ""
-"<span class=\"text-success\" invisible=\"l10n_pt_has_saphety != "
-"'Connected'\">Trabalha com Sovos/Saphety</span>\n"
-"                <span class=\"text-danger\" invisible=\"l10n_pt_has_saphety !"
-"= 'NotConnected'\">Não trabalha com Sovos/Saphety</span>"
+"<span class=\"text-success\" invisible=\"l10n_pt_has_saphety != 'Connected'\">Trabalha com Sovos/Saphety</span>\n"
+"                <span class=\"text-danger\" invisible=\"l10n_pt_has_saphety != 'NotConnected'\">Não trabalha com Sovos/Saphety</span>"
+
+#. module: ptplus_edi_saphety
+#. odoo-python
+#: code:addons/ptplus_edi_saphety/models/account_move_send.py:0
+msgid "CIUS-PT already scheduled to be sent, you can't send it twice."
+msgstr ""
+"O CIUS-PT já está agendado para envio e não pode ser enviado novamente."
 
 #. module: ptplus_edi_saphety
 #. odoo-python
 #: code:addons/ptplus_edi_saphety/models/account_move_send.py:0
 msgid "CIUS-PT already sent to Saphety, you can't send it twice."
-msgstr "O CIUS-PT já foi enviado para a Saphety, não o pode enviar duas vezes."
+msgstr ""
+"O CIUS-PT já foi enviado para a Saphety, não o pode enviar duas vezes."
 
 #. module: ptplus_edi_saphety
 #. odoo-python
@@ -160,6 +275,11 @@ msgid "Password"
 msgstr "Palavra-passe"
 
 #. module: ptplus_edi_saphety
+#: model:ir.module.module,shortdesc:base.module_ptplus_edi_saphety
+msgid "Portugal - Saphety EDI"
+msgstr "Portugal - Saphety EDI"
+
+#. module: ptplus_edi_saphety
 #: model:ir.model.fields.selection,name:ptplus_edi_saphety.selection__account_edi_document__l10n_pt_edi_cius_saphety_request_status__queued
 msgid "Queued"
 msgstr "Em Espera"
@@ -237,11 +357,11 @@ msgstr "Funções Partilhadas do Assistente de Envio de Faturas"
 #. module: ptplus_edi_saphety
 #: model:ir.model.fields,help:ptplus_edi_saphety.field_account_edi_document__l10n_pt_edi_cius_saphety_request_id
 msgid ""
-"The Id of the async request received upon document submission on the Saphety "
-"platform."
+"The Id of the async request received upon document submission on the Saphety"
+" platform."
 msgstr ""
-"O ID do pedido assíncrono recebido após submissão do documento na plataforma "
-"Saphety."
+"O ID do pedido assíncrono recebido após submissão do documento na plataforma"
+" Saphety."
 
 #. module: ptplus_edi_saphety
 #: model:ir.model.fields,help:ptplus_edi_saphety.field_account_edi_document__l10n_pt_edi_cius_saphety_document_id
@@ -281,6 +401,11 @@ msgid "Too many redirects"
 msgstr "Demasiados redireccionamentos"
 
 #. module: ptplus_edi_saphety
+#: model:ir.module.module,summary:base.module_ptplus_edi_saphety
+msgid "Transmit your e-invoices to the Saphety EDI platform"
+msgstr "Transmita as suas faturas eletrónicas para a plataforma EDI Saphety"
+
+#. module: ptplus_edi_saphety
 #: model_terms:ir.ui.view,arch_db:ptplus_edi_saphety.res_config_settings_view_form_edi_pt_saphety
 msgid "Username"
 msgstr "Nome de Utilizador"
@@ -289,108 +414,3 @@ msgstr "Nome de Utilizador"
 #: model:ir.model.fields.selection,name:ptplus_edi_saphety.selection__res_partner__invoice_sending_method__saphety
 msgid "by Saphety"
 msgstr "pela Saphety"
-
-#, python-format
-#~ msgid "Couldn't get integration status. Errors: %s"
-#~ msgstr "Não foi possível obter o estado da integração. Erros: %s"
-
-#, python-format
-#~ msgid "Couldn't obtain submission request status. Errors: %s"
-#~ msgstr "Não foi possível obter o estado do pedido de submissão. Erros: %s"
-
-#, python-format
-#~ msgid "Couldn't submit document. Errors: %s"
-#~ msgstr "Não foi possível submeter o documento. Erros: %s"
-
-#~ msgid "EDI format"
-#~ msgstr "Formato EDI"
-
-#~ msgid "Has errors"
-#~ msgstr "Tem erros"
-
-#~ msgid "Last Modified on"
-#~ msgstr "Última modificação"
-
-#~ msgid "Not Sent"
-#~ msgstr "Não Enviado"
-
-#~ msgid "Paid"
-#~ msgstr "Pago"
-
-#, python-format
-#~ msgid "Please configure the credentials for the Saphety broker."
-#~ msgstr "Por favor, configure as credenciais para o broker Saphety."
-
-#~ msgid "Received"
-#~ msgstr "Recebido"
-
-#~ msgid "Rejected"
-#~ msgstr "Rejeitado"
-
-#~ msgid "Saphety Integration Status"
-#~ msgstr "Estado da Integração Saphety"
-
-#~ msgid "Saphety: check outbound financial documents status"
-#~ msgstr "Saphety: verificar o estado de saída de documentos financeiros"
-
-#~ msgid "Sent"
-#~ msgstr "Enviado"
-
-#~ msgid ""
-#~ "The document integration status on the Saphety platform. Possible values "
-#~ "are Sent (to customer), Paid (by customer), Received (by customer), "
-#~ "Error, Not Sent, Not Integrated or Rejected."
-#~ msgstr ""
-#~ "O estado da integração do documento na plataforma Saphety. Os valores "
-#~ "possíveis são Enviado (ao cliente), Pago (pelo cliente), Recebido (pelo "
-#~ "cliente), Erro, Não Enviado, Não Integrado ou Rejeitado."
-
-#, python-format
-#~ msgid ""
-#~ "The integration failed. Errors: \n"
-#~ "%s"
-#~ msgstr ""
-#~ "A integração falhou. Erros:\n"
-#~ "%s"
-
-#, python-format
-#~ msgid ""
-#~ "The submission request was rejected. Errors: \n"
-#~ "%s"
-#~ msgstr ""
-#~ "O pedido de submissão foi rejeitado. Erros:\n"
-#~ "%s"
-
-#~ msgid "Code: {}. Fields: {}. Values: {}\n"
-#~ msgstr "Código: {}. Campos: {}. Valores: {}\n"
-
-#~ msgid "Document ID"
-#~ msgstr "ID do Documento"
-
-#~ msgid "Document Status"
-#~ msgstr "Estado do documento"
-
-#~ msgid "Request ID"
-#~ msgstr "ID da Submissão"
-
-#~ msgid "Request Status"
-#~ msgstr "Estado da Submissão"
-
-#~ msgid "Submit your CIUS-PT e-invoices on Saphety platform."
-#~ msgstr "Submeta as suas faturas eletrónicas CIUS-PT na plataforma Saphety."
-
-#~ msgid ""
-#~ "These configurations will allow you to set up a Saphety account to submit "
-#~ "legal format electronic invoices."
-#~ msgstr ""
-#~ "Estas configurações permitem configurar uma conta Saphety para a "
-#~ "submissão de faturas eletrónicas com o formato legal."
-
-#~ msgid "Accepted"
-#~ msgstr "Aceite"
-
-#~ msgid "Invalid authentication"
-#~ msgstr "Autenticação inválida"
-
-#~ msgid "Outbound Financial Document ID"
-#~ msgstr "ID documento financeiro"

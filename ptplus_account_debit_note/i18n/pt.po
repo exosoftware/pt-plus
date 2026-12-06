@@ -6,8 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-04-19 17:23+0000\n"
-"PO-Revision-Date: 2024-04-19 18:27+0100\n"
 "Last-Translator: Pedro Castro Silva <pedrocs@exo.pt>\n"
 "Language-Team: Portuguese <https://translation.exosoftware.pt/projects/"
 "portugal-plus-16-0/ptplus_account_debit_note/pt/>\n"
@@ -19,32 +17,162 @@ msgstr ""
 "X-Generator: Poedit 3.4.2\n"
 
 #. module: ptplus_account_debit_note
+#: model:ir.module.module,description:base.module_ptplus_account_debit_note
+msgid ""
+"======================\n"
+"Portugal - Debit Notes\n"
+"======================\n"
+"\n"
+"Rules, check and procedures for debit note issuing.\n"
+"Extends Odoo's debit note module and adapts it for PT Localization.\n"
+"\n"
+"**Table of contents**\n"
+"\n"
+".. contents::\n"
+"   :local:\n"
+"\n"
+"Installation\n"
+"============\n"
+"\n"
+"Add the module to an addons folder, restart Odoo, update the addons list and "
+"activate\n"
+"it.\n"
+"\n"
+"Usage\n"
+"=====\n"
+"\n"
+"Available soon.\n"
+"\n"
+"Changelog\n"
+"=========\n"
+"\n"
+"5.1.0 (2026-11-20)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"\n"
+"**Features**\n"
+"\n"
+"- New \"VAT Rate Correction\" option when you create a debit note from a\n"
+"  customer invoice or a vendor bill. It creates a debit note that only "
+"charges\n"
+"  the VAT missing on the invoice, for instance after a VAT rate lower than "
+"due,\n"
+"  as the Ofício-Circulado n.º 25120/2026 requires. Choose the corrected VAT\n"
+"  rate of each line on the draft debit note; it must be higher than the\n"
+"  applied one.\n"
+"\n"
+"5.0.1 (2026-06-24)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"\n"
+"**Bugfixes**\n"
+"\n"
+"- Report the SAF-T line ``References`` (origin invoice and reason) on debit\n"
+"  notes, so they point at the invoice they correct. Adds a dependency on\n"
+"  ``ptplus_saft``.\n"
+"\n"
+"5.0.0 (2023-11-16)\n"
+"~~~~~~~~~~~~~~~~~~~\n"
+"\n"
+"**Features**\n"
+"\n"
+"- Initial changelog\n"
+"\n"
+"Credits\n"
+"=======\n"
+"\n"
+"Authors\n"
+"~~~~~~~\n"
+"\n"
+"* Exo Software, Lda.\n"
+"\n"
+"Contributors\n"
+"~~~~~~~~~~~~\n"
+"\n"
+"* `Exo Software <https://exosoftware.pt>`_:\n"
+"\n"
+"  * Pedro Castro Silva\n"
+"  * João Costa\n"
+"  * André Leite\n"
+"\n"
+"* `Growfactor <https://www.growfactor.pt>`_:\n"
+"\n"
+"  * Álvaro Ribeiro\n"
+"  * Luís Homem\n"
+"\n"
+"Maintainers\n"
+"~~~~~~~~~~~\n"
+"\n"
+"This module is maintained by Exo Software, Lda.\n"
+"\n"
+".. image:: https://exosoftware.pt/logo.png\n"
+"   :alt: Exo Software\n"
+"   :target: https://exosoftware.pt\n"
+"   :width: 100px\n"
+msgstr ""
+
+#. module: ptplus_account_debit_note
 #: model:ir.model,name:ptplus_account_debit_note.model_account_debit_note
 msgid "Add Debit Note wizard"
 msgstr "Assistente para adição de Notas de Débito"
 
 #. module: ptplus_account_debit_note
 #: model:ir.model,name:ptplus_account_debit_note.model_res_company
-msgid "Companies"
-msgstr "Empresas"
+msgid "Company"
+msgstr "Empresa"
+
+#. module: ptplus_account_debit_note
+#: model:ir.model.fields,help:ptplus_account_debit_note.field_account_debit_note__l10n_pt_vat_adjustment
+msgid ""
+"Create a debit note that only corrects the VAT of the invoice lines, for "
+"instance after a wrong VAT rate. Choose the corrected VAT rate on each line "
+"of the new debit note."
+msgstr ""
+"Cria uma nota de débito que só corrige o IVA das linhas da fatura, por "
+"exemplo depois de uma taxa de IVA errada. Escolha a taxa de IVA corrigida em "
+"cada linha da nova nota de débito."
 
 #. module: ptplus_account_debit_note
 #. odoo-python
 #: code:addons/ptplus_account_debit_note/models/res_company.py:0
-#, python-format
 msgid "Debit Note"
 msgstr "Nota de Débito"
+
+#. module: ptplus_account_debit_note
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_account_debit_note__display_name
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_account_move__display_name
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nome"
+
+#. module: ptplus_account_debit_note
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_account_debit_note__id
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_account_move__id
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_account_move_line__id
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_res_company__id
+msgid "ID"
+msgstr "ID"
 
 #. module: ptplus_account_debit_note
 #: model:ir.model,name:ptplus_account_debit_note.model_account_move
 msgid "Journal Entry"
 msgstr "Lançamento de Diário"
 
-#~ msgid "Display Name"
-#~ msgstr "Nome"
+#. module: ptplus_account_debit_note
+#: model:ir.model,name:ptplus_account_debit_note.model_account_move_line
+msgid "Journal Item"
+msgstr "Item do Diário"
 
-#~ msgid "ID"
-#~ msgstr "ID"
+#. module: ptplus_account_debit_note
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_account_debit_note__l10n_pt_vat_adjustment_available
+msgid "L10N Pt Vat Adjustment Available"
+msgstr ""
 
-#~ msgid "Last Modified on"
-#~ msgstr "Última modificação em"
+#. module: ptplus_account_debit_note
+#: model:ir.module.module,shortdesc:base.module_ptplus_account_debit_note
+msgid "Portugal - Debit Notes"
+msgstr "Portugal - Notas de Débito"
+
+#. module: ptplus_account_debit_note
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_account_debit_note__l10n_pt_vat_adjustment
+msgid "VAT Rate Correction"
+msgstr "Correção Taxa IVA"

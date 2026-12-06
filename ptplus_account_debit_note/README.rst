@@ -24,6 +24,18 @@ Available soon.
 Changelog
 =========
 
+5.1.0 (2026-11-20)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- New "VAT Rate Correction" option when you create a debit note from a
+  customer invoice or a vendor bill. It creates a debit note that only charges
+  the VAT missing on the invoice, for instance after a VAT rate lower than due,
+  as the Ofício-Circulado n.º 25120/2026 requires. Choose the corrected VAT
+  rate of each line on the draft debit note; it must be higher than the
+  applied one.
+
 5.0.1 (2026-06-24)
 ~~~~~~~~~~~~~~~~~~~
 

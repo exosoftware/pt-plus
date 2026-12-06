@@ -7,7 +7,7 @@
 
 {
     "name": "Portugal - Invoicing",
-    "version": "20.0.5.2.6",
+    "version": "20.0.5.5.0",
     "license": "OPL-1",
     "depends": ["account", "l10n_pt", "bus", "base_report_wkhtmltox"],
     "countries": ["pt"],
@@ -47,6 +47,7 @@
         "wizards/dataport_export.xml",
         "wizards/webservice_failure.xml",
         "wizards/webservice_series_comm.xml",
+        "wizards/replacement_invoice.xml",
     ],
     "external_dependencies": {
         "python": ["xmlschema", "zeep", "pycountry"],

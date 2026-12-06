@@ -52,6 +52,17 @@ Available soon.
 Changelog
 =========
 
+5.4.1 (2026-11-26)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- A company with no journal entries can now switch to another Portuguese chart
+  of accounts in the accounting settings, for instance from SNC Base to SNC
+  ESNL. Until now the change failed with an error about the balance transfer
+  templates, which still used the accounts of the old chart. These templates
+  are now replaced by the ones of the new chart.
+
 5.4.0 (2026-10-28)
 ~~~~~~~~~~~~~~~~~~~
 

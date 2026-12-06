@@ -1022,6 +1022,13 @@ msgid "Get SAF-T PT Action"
 msgstr "Obter ação SAF-T PT"
 
 #. module: ptplus_saft
+#: model:ir.model.fields,field_description:ptplus_saft.field_res_company__l10n_pt_saft_section_product_id
+#: model:ir.model.fields,field_description:ptplus_saft.field_res_config_settings__l10n_pt_saft_section_product_id
+#: model_terms:ir.ui.view,arch_db:ptplus_saft.res_config_settings_view_form_saft_pt
+msgid "Hidden Composition Product"
+msgstr "Produto para Composição Oculta"
+
+#. module: ptplus_saft
 #: model_terms:ir.ui.view,arch_db:ptplus_saft.l10n_pt_import_saft_configuration_form
 msgid "I:"
 msgstr ""
@@ -1608,8 +1615,26 @@ msgstr ""
 
 #. module: ptplus_saft
 #: model:ir.model,name:ptplus_saft.model_product_template
+#: model_terms:ir.ui.view,arch_db:ptplus_saft.res_config_settings_view_form_saft_pt
 msgid "Product"
 msgstr "Produto"
+
+#. module: ptplus_saft
+#: model:ir.model.fields,help:ptplus_saft.field_res_company__l10n_pt_saft_section_product_id
+#: model:ir.model.fields,help:ptplus_saft.field_res_config_settings__l10n_pt_saft_section_product_id
+msgid ""
+"Product declared in the SAF-T for a section with \"Hide Composition\", in "
+"place of the products of its lines. When empty, the SAF-T declares every "
+"line of the section."
+msgstr ""
+"Produto declarado no SAF-T numa secção com \"Ocultar Composição\", em vez "
+"dos produtos das suas linhas. Se estiver vazio, o SAF-T declara todas as "
+"linhas da secção."
+
+#. module: ptplus_saft
+#: model_terms:ir.ui.view,arch_db:ptplus_saft.res_config_settings_view_form_saft_pt
+msgid "Product declared in the SAF-T for hidden compositions."
+msgstr "Produto declarado no SAF-T para as composições ocultas."
 
 #. module: ptplus_saft
 #: model:ir.model,name:ptplus_saft.model_l10n_pt_product_changelog

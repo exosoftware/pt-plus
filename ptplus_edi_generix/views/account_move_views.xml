@@ -10,6 +10,9 @@
                 <attribute name="groups" />
                 <attribute name="invisible">not is_move_sent</attribute>
             </xpath>
+            <xpath expr="//field[@name='edi_document_ids']/list" position="attributes">
+                <attribute name="decoration-danger" />
+            </xpath>
 
             <xpath
                 expr="//field[@name='edi_document_ids']//field[@name='state']"
