@@ -16,6 +16,24 @@
                     type="object"
                     invisible="move_type not in ['out_invoice', 'out_refund'] or state in ['draft', 'cancel'] or not source_billing"
                 />
+                <field name="l10n_pt_can_replace" invisible="1" />
+                <button
+                    name="action_l10n_pt_replace_invoice"
+                    string="Issue Replacement Invoice"
+                    type="object"
+                    class="oe_highlight"
+                    invisible="not l10n_pt_can_replace"
+                    help="Issue a new invoice to replace this one, cancelled because of a formal error (tax number, address, identification of the parties or description) that changes neither the taxable amount nor the VAT."
+                />
+                <field name="l10n_pt_show_replacement_accrual" invisible="1" />
+                <button
+                    name="action_l10n_pt_replacement_accrual"
+                    string="Recognise on Replaced Invoice Date"
+                    type="object"
+                    groups="account.group_account_user"
+                    invisible="not l10n_pt_show_replacement_accrual"
+                    help="Create accrual entries that recognise this invoice's income or expense on the accounting date of the invoice it replaces."
+                />
             </xpath>
             <!-- Source Billing and Fiscal Document Type-->
             <field name="invoice_date" position="after">
@@ -40,6 +58,18 @@
                             ]"
                 />
                 <field name="correction" invisible="1" />
+                <field
+                    name="l10n_pt_replaced_move_id"
+                    invisible="not l10n_pt_replaced_move_id"
+                />
+                <field
+                    name="l10n_pt_replacement_move_id"
+                    invisible="not l10n_pt_replacement_move_id"
+                />
+                <field
+                    name="l10n_pt_replacement_accrual"
+                    invisible="not l10n_pt_replacement_accrual or state != 'draft'"
+                />
             </field>
 
             <field name="fiscal_position_id" position="after">

@@ -1062,6 +1062,21 @@ msgid "Accountant TIN"
 msgstr "NIF do TOC"
 
 #. module: ptplus
+#: model:ir.model.fields,help:ptplus.field_account_bank_statement_line__l10n_pt_replaced_move_date
+#: model:ir.model.fields,help:ptplus.field_account_move__l10n_pt_replaced_move_date
+msgid ""
+"Accounting date of the first invoice replaced. The VAT periodic statement "
+"reports the replacement invoice in that period."
+msgstr ""
+"Data contabilística da primeira fatura substituída. A declaração periódica "
+"do IVA reporta a fatura de substituição nesse período."
+
+#. module: ptplus
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__accrual_account_id
+msgid "Accrual Account"
+msgstr "Conta Transitória"
+
+#. module: ptplus
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_series_comm__action_name
 msgid "Action Name"
 msgstr "Nome da Ação"
@@ -1116,6 +1131,12 @@ msgstr "Montante"
 #: model:ir.model.fields,field_description:ptplus.field_product_template__amount_type
 msgid "Amount Type"
 msgstr "Tipo de Valor"
+
+#. module: ptplus
+#. odoo-python
+#: code:addons/ptplus/models/account_move.py:0
+msgid "An invoice that has been replaced cannot be reset to draft."
+msgstr "Uma fatura que já foi substituída não pode ser mudada para rascunho."
 
 #. module: ptplus
 #: model:ir.model.fields,help:ptplus.field_wizard_webservice_series_comm__finalize_justification
@@ -1278,6 +1299,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ptplus.dataport_export_form
 #: model_terms:ir.ui.view,arch_db:ptplus.dataport_import_form
 #: model_terms:ir.ui.view,arch_db:ptplus.fiscal_document_type_view_form
+#: model_terms:ir.ui.view,arch_db:ptplus.l10n_pt_replacement_invoice_wizard_form
 #: model_terms:ir.ui.view,arch_db:ptplus.view_account_payment_form_pt
 #: model_terms:ir.ui.view,arch_db:ptplus.view_move_form_pt
 #: model_terms:ir.ui.view,arch_db:ptplus.wizard_webservice_series_comm_form
@@ -1368,6 +1390,7 @@ msgstr "Empresas"
 #: model:ir.model.fields,field_description:ptplus.field_dataport_log__company_id
 #: model:ir.model.fields,field_description:ptplus.field_dataport_mixin__company_id
 #: model:ir.model.fields,field_description:ptplus.field_fiscal_document_type__company_id
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__company_id
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_series_comm__company_id
 #: model_terms:ir.ui.view,arch_db:ptplus.fiscal_document_type_view_search
 msgid "Company"
@@ -1478,10 +1501,30 @@ msgid "Country/Region"
 msgstr "País/Região"
 
 #. module: ptplus
+#: model:ir.model,name:ptplus.model_account_automatic_entry_wizard
+msgid "Create Automatic Entries"
+msgstr "Criar Lançamentos Automáticos"
+
+#. module: ptplus
+#: model_terms:ir.ui.view,arch_db:ptplus.l10n_pt_replacement_invoice_wizard_form
+msgid "Create Replacement Invoice"
+msgstr "Criar Fatura de Substituição"
+
+#. module: ptplus
+#: model_terms:ir.ui.view,arch_db:ptplus.view_move_form_pt
+msgid ""
+"Create accrual entries that recognise this invoice's income or expense on "
+"the accounting date of the invoice it replaces."
+msgstr ""
+"Cria os lançamentos de acréscimo que reconhecem o rendimento ou o gasto "
+"desta fatura na data contabilística da fatura que substitui."
+
+#. module: ptplus
 #: model:ir.model.fields,field_description:ptplus.field_dataport_export__create_uid
 #: model:ir.model.fields,field_description:ptplus.field_dataport_import__create_uid
 #: model:ir.model.fields,field_description:ptplus.field_dataport_log__create_uid
 #: model:ir.model.fields,field_description:ptplus.field_fiscal_document_type__create_uid
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__create_uid
 #: model:ir.model.fields,field_description:ptplus.field_l10n_pt_stamp_duty_code__create_uid
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_failure__create_uid
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_series_comm__create_uid
@@ -1493,6 +1536,7 @@ msgstr "Criada por"
 #: model:ir.model.fields,field_description:ptplus.field_dataport_import__create_date
 #: model:ir.model.fields,field_description:ptplus.field_dataport_log__create_date
 #: model:ir.model.fields,field_description:ptplus.field_fiscal_document_type__create_date
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__create_date
 #: model:ir.model.fields,field_description:ptplus.field_l10n_pt_stamp_duty_code__create_date
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_failure__create_date
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_series_comm__create_date
@@ -1667,6 +1711,7 @@ msgstr "Direção"
 #: model:ir.model.fields,field_description:ptplus.field_dataport_import__display_name
 #: model:ir.model.fields,field_description:ptplus.field_dataport_log__display_name
 #: model:ir.model.fields,field_description:ptplus.field_fiscal_document_type__display_name
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__display_name
 #: model:ir.model.fields,field_description:ptplus.field_l10n_pt_stamp_duty_code__display_name
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_failure__display_name
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_series_comm__display_name
@@ -1747,6 +1792,20 @@ msgid ""
 msgstr ""
 "O documento %(doc_name)s tem uma linha '%(line_name)s' que não contém "
 "qualquer produto."
+
+#. module: ptplus
+#. odoo-python
+#: code:addons/ptplus/models/account_move.py:0
+msgid ""
+"Document %(doc_name)s has a line '%(line_name)s' with the combo product "
+"%(product)s. A combo product can't be invoiced directly: invoice it from a "
+"sales order or the point of sale, or add a line for each product of the "
+"combo."
+msgstr ""
+"O documento %(doc_name)s tem uma linha '%(line_name)s' com o produto combo "
+"%(product)s. Um produto combo não pode ser faturado diretamente: fature-o a "
+"partir de uma encomenda de venda ou do ponto de venda, ou adicione uma linha "
+"para cada produto do combo."
 
 #. module: ptplus
 #. odoo-python
@@ -2338,6 +2397,7 @@ msgstr "Ajuda"
 #: model:ir.model.fields,field_description:ptplus.field_dataport_import__id
 #: model:ir.model.fields,field_description:ptplus.field_dataport_log__id
 #: model:ir.model.fields,field_description:ptplus.field_fiscal_document_type__id
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__id
 #: model:ir.model.fields,field_description:ptplus.field_l10n_pt_stamp_duty_code__id
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_failure__id
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_series_comm__id
@@ -3087,6 +3147,7 @@ msgstr "Etiqueta para documentos multi-via inválida"
 #. module: ptplus
 #. odoo-python
 #: code:addons/ptplus/models/res_company.py:0
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__move_id
 #: model:ir.model.fields.selection,name:ptplus.selection__fiscal_document_type__type__ft
 #: model_terms:ir.ui.view,arch_db:ptplus.res_config_settings_view_form_pt
 msgid "Invoice"
@@ -3144,9 +3205,32 @@ msgid "Is Group"
 msgstr "É Grupo"
 
 #. module: ptplus
+#. odoo-python
+#: code:addons/ptplus/models/account_move.py:0
+#: model_terms:ir.ui.view,arch_db:ptplus.view_move_form_pt
+msgid "Issue Replacement Invoice"
+msgstr "Emitir Fatura de Substituição"
+
+#. module: ptplus
+#: model_terms:ir.ui.view,arch_db:ptplus.view_move_form_pt
+msgid ""
+"Issue a new invoice to replace this one, cancelled because of a formal error"
+" (tax number, address, identification of the parties or description) that "
+"changes neither the taxable amount nor the VAT."
+msgstr ""
+"Emite uma nova fatura para substituir esta, cancelada por um erro formal "
+"(NIF, morada, identificação dos intervenientes ou descrição) que não altera "
+"o valor tributável nem o IVA."
+
+#. module: ptplus
 #: model_terms:ir.ui.view,arch_db:ptplus.res_config_settings_view_form_pt
 msgid "Issue legally accepted Portuguese invoices"
 msgstr "Emitir faturas certificadas Portuguesas"
+
+#. module: ptplus
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__journal_id
+msgid "Journal"
+msgstr "Diário"
 
 #. module: ptplus
 #: model:ir.model,name:ptplus.model_account_move
@@ -3186,6 +3270,12 @@ msgid "L10N Pt Has Accounting Entries"
 msgstr "L10N Pt Tem Movimentos Contabilísticos"
 
 #. module: ptplus
+#: model:ir.model.fields,field_description:ptplus.field_account_bank_statement_line__l10n_pt_show_replacement_accrual
+#: model:ir.model.fields,field_description:ptplus.field_account_move__l10n_pt_show_replacement_accrual
+msgid "L10N Pt Show Replacement Accrual"
+msgstr ""
+
+#. module: ptplus
 #: model_terms:ir.ui.view,arch_db:ptplus.wizard_webservice_series_comm_form
 msgid "Last Doc. No."
 msgstr "Nº Último Doc."
@@ -3209,6 +3299,7 @@ msgstr "Última Mudança de Estado"
 #: model:ir.model.fields,field_description:ptplus.field_dataport_import__write_uid
 #: model:ir.model.fields,field_description:ptplus.field_dataport_log__write_uid
 #: model:ir.model.fields,field_description:ptplus.field_fiscal_document_type__write_uid
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__write_uid
 #: model:ir.model.fields,field_description:ptplus.field_l10n_pt_stamp_duty_code__write_uid
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_failure__write_uid
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_series_comm__write_uid
@@ -3220,6 +3311,7 @@ msgstr "Última Modificação por"
 #: model:ir.model.fields,field_description:ptplus.field_dataport_import__write_date
 #: model:ir.model.fields,field_description:ptplus.field_dataport_log__write_date
 #: model:ir.model.fields,field_description:ptplus.field_fiscal_document_type__write_date
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__write_date
 #: model:ir.model.fields,field_description:ptplus.field_l10n_pt_stamp_duty_code__write_date
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_failure__write_date
 #: model:ir.model.fields,field_description:ptplus.field_wizard_webservice_series_comm__write_date
@@ -3658,6 +3750,15 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ptplus.selection__wizard_webservice_series_comm__sync_method__online
 msgid "Online"
 msgstr ""
+
+#. module: ptplus
+#. odoo-python
+#: code:addons/ptplus/models/account_move.py:0
+msgid ""
+"Only a cancelled invoice that has not been replaced yet can be replaced."
+msgstr ""
+"Só é possível substituir uma fatura cancelada que ainda não tenha sido "
+"substituída."
 
 #. module: ptplus
 #. odoo-javascript
@@ -4291,6 +4392,14 @@ msgstr "O número do recibo %s deve ser único por Empresa"
 #: model:ir.model.fields,field_description:ptplus.field_res_config_settings__multiway_tag_payment
 msgid "Receipt Report Multi-way Tags"
 msgstr "Etiquetas para Recibos Multi-via"
+
+#. module: ptplus
+#: model:ir.model.fields,field_description:ptplus.field_account_bank_statement_line__l10n_pt_replacement_accrual
+#: model:ir.model.fields,field_description:ptplus.field_account_move__l10n_pt_replacement_accrual
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__accrual
+#: model_terms:ir.ui.view,arch_db:ptplus.view_move_form_pt
+msgid "Recognise on Replaced Invoice Date"
+msgstr "Reconhecer na Data da Fatura Substituída"
 
 #. module: ptplus
 #: model:ir.model.fields.selection,name:ptplus.selection__account_tax__pt_vat_tax_type__red
@@ -4994,6 +5103,16 @@ msgstr ""
 "empresa %(company)s. Abra o utilizador, escreva novamente a senha e grave."
 
 #. module: ptplus
+#: model:ir.model.fields,help:ptplus.field_account_bank_statement_line__l10n_pt_replaced_move_id
+#: model:ir.model.fields,help:ptplus.field_account_move__l10n_pt_replaced_move_id
+msgid ""
+"The cancelled invoice this invoice replaces, because of a formal error that "
+"changes neither the taxable amount nor the VAT."
+msgstr ""
+"A fatura cancelada que esta fatura substitui, por um erro formal que não "
+"altera o valor tributável nem o IVA."
+
+#. module: ptplus
 #: model:ir.model.fields,help:ptplus.field_account_tax__l10n_pt_wh_code
 msgid ""
 "The code that will be used to group values on the withholding tax monthly "
@@ -5068,6 +5187,23 @@ msgstr ""
 "Quadro 05 - Campo 04"
 
 #. module: ptplus
+#: model_terms:ir.ui.view,arch_db:ptplus.l10n_pt_replacement_invoice_wizard_form
+msgid ""
+"The invoice being replaced was accounted for in an earlier period.\n"
+"                    Its replacement is accounted for on its own date, but its VAT is\n"
+"                    always declared in the period of the invoice it replaces. You can\n"
+"                    also recognise its income or expense on the date of the replaced\n"
+"                    invoice: accrual entries are then created when the replacement\n"
+"                    invoice is confirmed."
+msgstr ""
+"A fatura a substituir foi contabilizada num período anterior. A fatura de "
+"substituição é contabilizada na sua própria data, mas o IVA é sempre "
+"declarado no período da fatura que substitui. Também pode reconhecer o "
+"rendimento ou o gasto na data da fatura substituída: nesse caso, os "
+"lançamentos de acréscimo são criados quando a fatura de substituição for "
+"confirmada."
+
+#. module: ptplus
 #: model_terms:ir.ui.view,arch_db:ptplus.report_invoice_document
 msgid "The invoiced goods/services were made available to the purchaser"
 msgstr ""
@@ -5126,6 +5262,16 @@ msgstr ""
 "O método para a sincronização da série:\n"
 "* Online: obter dados do portal da AT para validar e registaar a série.\n"
 "* Offline: aceitar a série tal como está sem qualquer tipo de verificação ou validação online"
+
+#. module: ptplus
+#. odoo-python
+#: code:addons/ptplus/models/ir_actions_report.py:0
+msgid ""
+"The multi-way report only prints issued fiscal documents. Use the standard "
+"report instead."
+msgstr ""
+"O relatório multi-via só imprime documentos fiscais emitidos. Use o relatório "
+"normal."
 
 #. module: ptplus
 #: model:ir.model.fields,help:ptplus.field_fiscal_document_type__sequence
@@ -5335,6 +5481,20 @@ msgstr "O documento já não pode ser eliminado."
 
 #. module: ptplus
 #. odoo-python
+#: code:addons/ptplus/models/account_move.py:0
+msgid ""
+"This invoice replaces invoice %(replaced)s, so it must keep the same "
+"products, amounts and taxes. A replacement invoice only corrects formal "
+"errors, such as the tax number, the address or the description: use a credit "
+"or debit note to change the products, the amounts or the taxes."
+msgstr ""
+"Esta fatura substitui a fatura %(replaced)s, pelo que tem de manter os "
+"mesmos produtos, montantes e impostos. Uma fatura de substituição só corrige "
+"erros formais, como o NIF, a morada ou a descrição: para alterar os "
+"produtos, os montantes ou os impostos, use uma nota de crédito ou de débito."
+
+#. module: ptplus
+#. odoo-python
 #: code:addons/ptplus/models/fiscal_document.py:0
 msgid ""
 "This series type cannot be set to running directly. Please try to register "
@@ -5528,6 +5688,7 @@ msgstr ""
 
 #. module: ptplus
 #: model:ir.model.fields,field_description:ptplus.field_res_config_settings__l10n_pt_ptplus_validity_date
+#: model_terms:ir.ui.view,arch_db:ptplus.res_config_settings_view_form_pt
 msgid "Validity"
 msgstr "Validade"
 
@@ -5625,6 +5786,26 @@ msgid ""
 msgstr ""
 "Quando ativo, o ficheiro é submetido a uma inspeção técnica (esquema XSD) antes de ser entregue ao utilizador, evitando-se assim perdas de tempo no seu envio. Dado que a validação é uma tarefa demorada, é possível que a queira desativar quando espera obter um grande ficheiro.\n"
 "Desative esta opção se preferir usar um validador externo."
+
+#. module: ptplus
+#: model:ir.model.fields,help:ptplus.field_l10n_pt_replacement_invoice_wizard__accrual
+msgid ""
+"When the replacement invoice is confirmed, accrual entries recognise its "
+"income or expense on the accounting date of the invoice it replaces."
+msgstr ""
+"Quando a fatura de substituição for confirmada, os lançamentos de acréscimo "
+"reconhecem o seu rendimento ou gasto na data contabilística da fatura que "
+"substitui."
+
+#. module: ptplus
+#: model:ir.model.fields,help:ptplus.field_account_bank_statement_line__l10n_pt_replacement_accrual
+#: model:ir.model.fields,help:ptplus.field_account_move__l10n_pt_replacement_accrual
+msgid ""
+"When this invoice is confirmed, accrual entries recognise its income or "
+"expense on the accounting date of the invoice it replaces."
+msgstr ""
+"Quando esta fatura for confirmada, os lançamentos de acréscimo reconhecem o "
+"seu rendimento ou gasto na data contabilística da fatura que substitui."
 
 #. module: ptplus
 #: model:ir.model.fields,field_description:ptplus.field_account_tax__l10n_pt_wh_code
@@ -5917,9 +6098,19 @@ msgid "AT Certificates Expired"
 msgstr "Certificados AT expirados"
 
 #. module: ptplus
+#: model:ir.model.fields,field_description:ptplus.field_res_config_settings__l10n_pt_at_certificates_expiring
+msgid "AT Certificates Expiring"
+msgstr "Certificados AT a expirar"
+
+#. module: ptplus
 #: model:ir.model.fields,field_description:ptplus.field_res_config_settings__l10n_pt_at_certificates_unreadable
 msgid "AT Certificates Unreadable"
 msgstr "Certificados AT ilegíveis"
+
+#. module: ptplus
+#: model:ir.model.fields,field_description:ptplus.field_res_config_settings__l10n_pt_at_certificates_validity_date
+msgid "AT Certificates Validity"
+msgstr "Validade dos certificados AT"
 
 #. module: ptplus
 #. odoo-python
@@ -5934,19 +6125,14 @@ msgid "Certificates configured."
 msgstr "Certificados configurados."
 
 #. module: ptplus
-#: model_terms:ir.ui.view,arch_db:ptplus.res_config_settings_view_form_pt
-msgid "Certificates file"
-msgstr "Ficheiro de certificados"
-
-#. module: ptplus
 #: model:ir.model.fields,field_description:ptplus.field_res_config_settings__l10n_pt_at_certificates_info
 msgid "Certificates in use"
 msgstr "Certificados em uso"
 
 #. module: ptplus
 #: model_terms:ir.ui.view,arch_db:ptplus.res_config_settings_view_form_pt
-msgid "Certificates used to reach the Tax Authority webservices and to sign fiscal documents. Your software provider's ones are used by default. Upload a file to use your own instead (only if you have your own certificate registered with AT); removing it goes back to the ones shipped with the module. Uploaded certificates are always stored encrypted, once for the whole database: every company using the same certification services backend shares them."
-msgstr "Certificados usados para aceder aos serviços web da Autoridade Tributária e para assinar os documentos fiscais. Por omissão são usados os do seu fornecedor de software. Carregue um ficheiro para usar os seus (apenas se tiver certificado próprio registado na AT); ao removê-lo volta aos que vêm com o módulo. Os certificados carregados são sempre guardados encriptados, uma única vez para toda a base de dados: todas as empresas que usem o mesmo serviço de certificação partilham-nos."
+msgid "Certificates used to communicate with the Tax Authority and to sign fiscal documents. Import the updated certificates here. By default, the ones shipped with the module are used."
+msgstr "Certificados usados para comunicar com a Autoridade Tributária e para assinar os documentos fiscais. Importe aqui os certificados atualizados. Por omissão, são usados os que vêm com o módulo."
 
 #. module: ptplus
 #. odoo-python
@@ -5965,6 +6151,12 @@ msgid "L10N Pt At Certificates Filename"
 msgstr ""
 
 #. module: ptplus
+#: model:ir.model.fields,field_description:ptplus.field_account_bank_statement_line__l10n_pt_can_replace
+#: model:ir.model.fields,field_description:ptplus.field_account_move__l10n_pt_can_replace
+msgid "L10N Pt Can Replace"
+msgstr ""
+
+#. module: ptplus
 #: model_terms:ir.ui.view,arch_db:ptplus.res_config_settings_view_form_pt
 msgid "Remove"
 msgstr "Remover"
@@ -5973,6 +6165,36 @@ msgstr "Remover"
 #: model_terms:ir.ui.view,arch_db:ptplus.res_config_settings_view_form_pt
 msgid "Remove the uploaded certificates and go back to the ones shipped with the module?"
 msgstr "Remover os certificados carregados e voltar aos que vêm com o módulo?"
+
+#. module: ptplus
+#: model:ir.model.fields,field_description:ptplus.field_account_bank_statement_line__l10n_pt_replacement_move_id
+#: model:ir.model.fields,field_description:ptplus.field_account_move__l10n_pt_replacement_move_id
+msgid "Replaced By"
+msgstr "Substituída Por"
+
+#. module: ptplus
+#: model:ir.model.fields,field_description:ptplus.field_account_bank_statement_line__l10n_pt_replaced_move_id
+#: model:ir.model.fields,field_description:ptplus.field_account_move__l10n_pt_replaced_move_id
+msgid "Replaced Invoice"
+msgstr "Fatura Substituída"
+
+#. module: ptplus
+#: model:ir.model.fields,field_description:ptplus.field_account_bank_statement_line__l10n_pt_replaced_move_date
+#: model:ir.model.fields,field_description:ptplus.field_account_move__l10n_pt_replaced_move_date
+#: model:ir.model.fields,field_description:ptplus.field_l10n_pt_replacement_invoice_wizard__replaced_move_date
+msgid "Replaced Invoice Date"
+msgstr "Data da Fatura Substituída"
+
+#. module: ptplus
+#: model:ir.model.fields,field_description:ptplus.field_account_bank_statement_line__l10n_pt_replacement_accrual_move_ids
+#: model:ir.model.fields,field_description:ptplus.field_account_move__l10n_pt_replacement_accrual_move_ids
+msgid "Replacement Accrual Entries"
+msgstr "Lançamentos de Acréscimo da Substituição"
+
+#. module: ptplus
+#: model:ir.model,name:ptplus.model_l10n_pt_replacement_invoice_wizard
+msgid "Replacement Invoice Wizard"
+msgstr "Assistente de Fatura de Substituição"
 
 #. module: ptplus
 #. odoo-python
@@ -5986,11 +6208,6 @@ msgstr "Os certificados AT configurados neste sistema não incluem a chave priva
 msgid "The certificates are missing the following entries: %s"
 msgstr "Faltam as seguintes entradas nos certificados: %s"
 
-#. module: ptplus
-#. odoo-python
-#: code:addons/ptplus/models/res_config_settings.py:0
-msgid "The certificates don't state a validity period"
-msgstr "Os certificados não indicam um período de validade"
 
 #. module: ptplus
 #. odoo-python

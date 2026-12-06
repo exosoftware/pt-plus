@@ -31,6 +31,44 @@ Available soon.
 Changelog
 =========
 
+1.6.1 (2026-11-12)
+~~~~~~~~~~~~~~~~~~~
+
+**Improvement**
+
+- Modelo 30: the computation now stops with a clear message when the company
+  has no VAT. Before, the XML was exported with errors from the AT schema that
+  didn't show the cause.
+
+**Bugfixes**
+
+- Modelo 30: the column of table 7 is now translated as the payment guide
+  number, not the payslip number.
+
+1.6.0 (2026-11-12)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- Modelo 30: when the Portuguese payroll is installed, the declaration now
+  includes the salaries paid to non-resident employees, read from their
+  validated payslips. Each employee is declared as dependent work (income type
+  15). When the employee has no IRS rate, the income is declared as taxed under
+  a double taxation convention (regime 02); otherwise it is declared as taxed
+  under the IRS Code (regime 01), with the rate and the IRS withheld on the
+  payslips, which is also added to the dependent work total.
+
+1.5.0 (2026-11-09)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- Modelo 10: from 1 January 2027 the AT only accepts the declaration as an XML
+  file. The statement can now export the declaration as XML, next to the TXT
+  file. The online submission sends the TXT file until 31 December 2026, which
+  is the only format the AT accepts up to then, and the XML file from
+  1 January 2027. The TXT file will be removed in a future version.
+
 1.4.2 (2026-08-20)
 ~~~~~~~~~~~~~~~~~~~
 
