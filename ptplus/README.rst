@@ -53,6 +53,23 @@ Available soon.
 Changelog
 =========
 
+5.1.4 (2026-08-31)
+~~~~~~~~~~~~~~~~~~
+
+**Improvement**
+
+- The subscription check now reports the Odoo version and edition the database
+  is running, so that support no longer has to keep them up to date by hand
+
+5.1.3 (2026-08-27)
+~~~~~~~~~~~~~~~~~~~
+
+**Improvement**
+
+- The subscription check now reports every app authored by Exo Software that is
+  installed in the database, and not only the PT+ family, so that support sees
+  the whole picture of what is running
+
 5.0.7 (2025-10-26)
 ~~~~~~~~~~~~~~~~~~~
 **FIX**
