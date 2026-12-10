@@ -53,6 +53,17 @@ Available soon.
 Changelog
 =========
 
+5.3.3 (2026-12-09)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- The QR code of a document with several taxes of the same VAT rate (for
+  example goods and services, both at 23%) now has one taxable base and one
+  VAT amount for that rate, with the accumulated totals, as the technical
+  specification of the tax authority requires. Before, the QR code repeated
+  the base and the VAT amount for each tax.
+
 5.3.2 (2026-11-26)
 ~~~~~~~~~~~~~~~~~~
 

@@ -33,24 +33,6 @@ Available soon.
 Changelog
 =========
 
-5.1.13 (2026-11-30)
-~~~~~~~~~~~~~~~~~~~
-
-**Improvement**
-
-- A Proforma Invoice created from a quotation or an order is now an extra
-  document of that sale: it is only issued, for example for the customer to pay
-  in advance or get it approved, to go with the delivery, or to apply for a bank
-  loan or a grant. It no longer shows the Confirm button and can no longer be
-  invoiced. The quotation is the document confirmed into an order, and the
-  order is delivered and invoiced only once, down payments included.
-- A Proforma Invoice created on its own now works like a quotation: it is
-  issued with the Issue button and waits for the customer's payment or
-  approval. Its confirmation then turns it into an order, which is delivered
-  and invoiced, and the issued Proforma Invoice is kept with its own number.
-  Before, a Proforma Invoice could not be issued without being confirmed, and
-  it was delivered and invoiced as it was.
-
 5.1.12 (2026-11-18)
 ~~~~~~~~~~~~~~~~~~~
 

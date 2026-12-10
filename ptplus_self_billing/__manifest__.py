@@ -7,7 +7,7 @@
 
 {
     "name": "Portugal - Self-billing",
-    "version": "19.0.5.0.0",
+    "version": "19.0.5.0.1",
     "license": "OPL-1",
     "author": "Exo Software",
     "website": "https://exosoftware.pt",
@@ -16,7 +16,6 @@
         "ptplus",
         "ptplus_saft",
         "ptplus_account_credit_note",
-        "account_edi_ubl_cii",
     ],
     "data": [
         "security/ir.model.access.csv",
