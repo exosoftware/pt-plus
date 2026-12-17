@@ -35,11 +35,13 @@
                     <setting
                         id="enable_l10n_pt_at_certificates"
                         string="AT Certificates"
-                        help="Certificates used to reach the Tax Authority webservices and to sign fiscal documents. Your software provider's ones are used by default. Upload a file to use your own instead (only if you have your own certificate registered with AT); removing it goes back to the ones shipped with the module. Uploaded certificates are always stored encrypted, once for the whole database: every company using the same certification services backend shares them."
+                        help="Certificates used to communicate with the Tax Authority and to sign fiscal documents. Import the updated certificates here. By default, the ones shipped with the module are used."
+                        documentation="https://exosoftware.pt/ptplus/certificates"
                         invisible="not pt_invoicing"
                     >
                         <field name="l10n_pt_at_certificates_set" invisible="1" />
                         <field name="l10n_pt_at_certificates_expired" invisible="1" />
+                        <field name="l10n_pt_at_certificates_expiring" invisible="1" />
                         <field
                             name="l10n_pt_at_certificates_unreadable"
                             invisible="1"
@@ -69,19 +71,32 @@
                                 confirm="Remove the uploaded certificates and go back to the ones shipped with the module?"
                             />
                         </div>
-                        <div class="text-muted">
+                        <div
+                            class="text-muted"
+                            invisible="l10n_pt_at_certificates_validity_date"
+                        >
                             <field name="l10n_pt_at_certificates_info" nolabel="1" />
                         </div>
                         <div class="mt-2" invisible="l10n_pt_at_certificates_set">
-                            <label
-                                for="l10n_pt_at_certificates"
-                                string="Certificates file"
-                                class="fw-bold d-block"
-                            />
                             <field
                                 name="l10n_pt_at_certificates"
                                 filename="l10n_pt_at_certificates_filename"
                                 widget="binary"
+                            />
+                        </div>
+                        <div
+                            class="row text-muted mt16"
+                            invisible="not l10n_pt_at_certificates_validity_date"
+                        >
+                            <label
+                                for="l10n_pt_at_certificates_validity_date"
+                                string="Validity"
+                                class="col-lg-2"
+                            />
+                            <field
+                                name="l10n_pt_at_certificates_validity_date"
+                                decoration-warning="l10n_pt_at_certificates_expiring"
+                                decoration-danger="l10n_pt_at_certificates_expired"
                             />
                         </div>
                     </setting>
@@ -118,7 +133,7 @@
                         help="Choose where do you want the QR code to be printed on fiscal document reports"
                         invisible="not pt_invoicing"
                     >
-                        <field name="pt_qrcode_pos" />
+                        <field name="pt_qrcode_pos" required="pt_invoicing" />
                     </setting>
 
                     <setting

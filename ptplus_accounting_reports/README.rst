@@ -35,6 +35,52 @@ Available soon.
 Changelog
 =========
 
+1.12.0 (2026-12-15)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- The Balance Sheet and the Profit & Loss are now available for companies with
+  the ESNL chart of accounts, following the ESNL models (Portaria 220/2015,
+  Anexos 11 and 12). The lines add up the balances of the ESNL accounts: for
+  example, investment properties are shown with the tangible fixed assets,
+  advances on historical and cultural heritage with the heritage assets, and
+  biological assets with the inventories. Both can be exported to Excel and to
+  PDF: the Balance Sheet on a form with the ESNL lines laid out like the IES
+  balance sheet for micro-entities, and the Profit & Loss on the official ESNL
+  model (Anexo 12).
+
+1.11.0 (2026-12-14)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- The Trial Balance has a new "Hide Zero Balances" option, which leaves out the
+  accounts, partners and products whose final balance is zero. An account at
+  zero is still shown when its partners have balances that cancel each other
+  out. The account groups and the total keep counting the hidden accounts.
+- The Trial Balance can be limited to a range of accounts, e.g. from 21 to 22.
+  The codes work as prefixes: up to 22 includes every account starting with 22.
+  The range is shown in the header of the PDF and Excel exports.
+
+1.10.0 (2026-11-12)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- The VAT periodic statement reports an invoice that replaces another one,
+  cancelled because of a formal error, in the period of the replaced invoice,
+  not in the period it was issued. The replacement has the same amounts and
+  taxes as the replaced invoice, so the statement of that period, already
+  submitted, does not change. The recapitulative statement follows the same
+  rule for intra-community invoices.
+
+**Improvement**
+
+- The "Rosto" tab of the VAT periodic statement no longer shows a total at the
+  bottom. It added up every field of the statement, bases and taxes alike,
+  which gave a meaningless amount.
+
 1.9.0 (2026-10-28)
 ~~~~~~~~~~~~~~~~~~~
 

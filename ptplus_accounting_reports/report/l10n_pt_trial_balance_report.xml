@@ -12,6 +12,10 @@
                         />
                             <br />
                             <span t-out="o.get_period_text()" />
+                            <t t-if="o.get_account_range_text()">
+                            <br />
+                            <span t-out="o.get_account_range_text()" />
+                        </t>
                         </p>
                         <table class="table table-sm">
                             <thead>

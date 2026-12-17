@@ -6,11 +6,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-25 09:56+0000\n"
+"POT-Creation-Date: 2026-11-06 13:55+0000\n"
 "PO-Revision-Date: 2026-05-25 11:33+0100\n"
 "Last-Translator: Pedro Castro Silva <pedrocs@exo.pt>\n"
-"Language-Team: Portuguese <https://translation.exosoftware.pt/projects/"
-"portugal-plus-18-0/ptplus_edi/pt/>\n"
+"Language-Team: Portuguese <https://translation.exosoftware.pt/projects/portugal-plus-18-0/ptplus_edi/pt/>\n"
 "Language: pt\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -53,7 +52,7 @@ msgstr "Um número fornecido pelo seu cliente B2G"
 #. module: ptplus_edi
 #: model:ir.model,name:ptplus_edi.model_account_move_send
 msgid "Account Move Send"
-msgstr ""
+msgstr "Envio de Movimento de Conta"
 
 #. module: ptplus_edi
 #: model:ir.model,name:ptplus_edi.model_account_edi_xml_cius_pt
@@ -104,6 +103,22 @@ msgid "Discount"
 msgstr "Desconto"
 
 #. module: ptplus_edi
+#: model_terms:ir.ui.view,arch_db:ptplus_edi.view_account_invoice_filter_edi_pt
+msgid "E-invoice Scheduled"
+msgstr "Fatura eletrónica agendada"
+
+#. module: ptplus_edi
+#: model_terms:ir.ui.view,arch_db:ptplus_edi.res_config_settings_view_form_edi_pt
+msgid "E-invoices sent to an EDI broker wait for the scheduled action, which sends them all at once."
+msgstr "As faturas eletrónicas enviadas para um broker EDI aguardam pela ação agendada, que as envia todas de uma vez."
+
+#. module: ptplus_edi
+#: model:ir.model.fields,help:ptplus_edi.field_account_bank_statement_line__l10n_pt_edi_scheduled_sending_method
+#: model:ir.model.fields,help:ptplus_edi.field_account_move__l10n_pt_edi_scheduled_sending_method
+msgid "EDI broker the e-invoice will be sent to on the next run of the scheduled action 'PT EDI: Send scheduled e-invoices'."
+msgstr "Broker EDI para o qual a fatura eletrónica será enviada na próxima execução da ação agendada 'PT EDI: Enviar faturas eletrónicas agendadas'."
+
+#. module: ptplus_edi
 #: model:ir.model.fields,field_description:ptplus_edi.field_account_bank_statement_line__l10n_pt_fitting_number
 #: model:ir.model.fields,field_description:ptplus_edi.field_account_move__l10n_pt_fitting_number
 msgid "Fitting No."
@@ -115,23 +130,43 @@ msgid "Journal Entry"
 msgstr "Lançamento de Diário"
 
 #. module: ptplus_edi
+#: model:ir.model.fields,help:ptplus_edi.field_res_company__l10n_pt_edi_scheduled_sending
+#: model:ir.model.fields,help:ptplus_edi.field_res_config_settings__l10n_pt_edi_scheduled_sending
+msgid "Keep the e-invoices sent to an EDI broker until the scheduled action 'PT EDI: Send scheduled e-invoices' runs, instead of sending them right away."
+msgstr "Reter as faturas eletrónicas enviadas para um broker EDI até à execução da ação agendada 'PT EDI: Enviar faturas eletrónicas agendadas', em vez de as enviar de imediato."
+
+#. module: ptplus_edi
+#: model:ir.actions.server,name:ptplus_edi.ir_cron_l10n_pt_edi_send_scheduled_ir_actions_server
+msgid "PT EDI: Send scheduled e-invoices"
+msgstr "PT EDI: Enviar faturas eletrónicas agendadas"
+
+#. module: ptplus_edi
 #: model:ir.model.fields.selection,name:ptplus_edi.selection__res_partner__invoice_edi_format__cius-pt
 msgid "Portugal (CIUS-PT)"
 msgstr "Portugal (CIUS-PT)"
 
 #. module: ptplus_edi
+#: model:ir.model.fields,field_description:ptplus_edi.field_account_bank_statement_line__l10n_pt_edi_scheduled_sending_method
+#: model:ir.model.fields,field_description:ptplus_edi.field_account_move__l10n_pt_edi_scheduled_sending_method
+#: model:ir.model.fields,field_description:ptplus_edi.field_res_company__l10n_pt_edi_scheduled_sending
+#: model:ir.model.fields,field_description:ptplus_edi.field_res_config_settings__l10n_pt_edi_scheduled_sending
+msgid "Scheduled E-invoice Sending"
+msgstr "Envio Agendado de Faturas Eletrónicas"
+
+#. module: ptplus_edi
+#: model_terms:ir.ui.view,arch_db:ptplus_edi.res_config_settings_view_form_edi_pt
+msgid "Set the sending time"
+msgstr "Definir a hora de envio"
+
+#. module: ptplus_edi
 #. odoo-python
 #: code:addons/ptplus_edi/models/account_move.py:0
 msgid ""
-"The CIUS-PT XML file created for document {name} (id {id}) is INVALID. "
-"Please check the list of errors, fix them and try again. If the error "
-"persists, contact your technical support team.\n"
+"The CIUS-PT XML file created for document {name} (id {id}) is INVALID. Please check the list of errors, fix them and try again. If the error persists, contact your technical support team.\n"
 "\n"
 "{msg}"
 msgstr ""
-"O arquivo XML CIUS-PT criado para o documento {name} (id {id}) é INVÁLIDO. "
-"Verifique a lista de erros, corrija-os e tente novamente. Se o erro "
-"persistir, por favor, entre em contato com a equipe de suporte técnico.\n"
+"O arquivo XML CIUS-PT criado para o documento {name} (id {id}) é INVÁLIDO. Verifique a lista de erros, corrija-os e tente novamente. Se o erro persistir, por favor, entre em contato com a equipe de suporte técnico.\n"
 "\n"
 "{msg}"
 
@@ -139,38 +174,35 @@ msgstr ""
 #. odoo-python
 #: code:addons/ptplus_edi/models/account_move.py:0
 msgid ""
-"The CIUS-PT XML file for document {name} (id {id}) was successfully created "
-"but Odoo was unable to validate it to ensure its compliance. Please check "
-"your Internet connection and try again. If the error persists, contact your "
-"technical support team.\n"
+"The CIUS-PT XML file for document {name} (id {id}) was successfully created but Odoo was unable to validate it to ensure its compliance. Please check your Internet connection and try again. If the error persists, contact your technical support team.\n"
 "\n"
 "Error: {error}"
 msgstr ""
-"O arquivo CIUS-PT XML para o documento {name} (id {id}) foi criado com "
-"sucesso, mas o Odoo não o conseguiu validar para garantir a sua "
-"conformidade. Por favor, verifique a sua ligação à Internet e tente "
-"novamente. Se o erro persistir, por favor, entre em contato com a equipe de "
-"suporte técnico.\n"
+"O arquivo CIUS-PT XML para o documento {name} (id {id}) foi criado com sucesso, mas o Odoo não o conseguiu validar para garantir a sua conformidade. Por favor, verifique a sua ligação à Internet e tente novamente. Se o erro persistir, por favor, entre em contato com a equipe de suporte técnico.\n"
 "\n"
 "Erro: {error}"
 
 #. module: ptplus_edi
 #: model:ir.model.constraint,message:ptplus_edi.constraint_res_company_l10n_pt_edi_cius_disable_constraint
-msgid ""
-"The field Disable Schema Validation can only be True if Certification "
-"Service Backend is set to Test."
-msgstr ""
-"O campo Desativar Validação de Esquema só pode ser verdadeiro se o Backend "
-"do Serviço de Certificação estiver definido como Teste."
+msgid "The field Disable Schema Validation can only be True if Certification Service Backend is set to Test."
+msgstr "O campo Desativar Validação de Esquema só pode ser verdadeiro se o Backend do Serviço de Certificação estiver definido como Teste."
+
+#. module: ptplus_edi
+#. odoo-python
+#: code:addons/ptplus_edi/models/account_move.py:0
+msgid "The scheduled e-invoice sending failed and will be retried on the next run: %s"
+msgstr "O envio agendado da fatura eletrónica falhou e será tentado novamente na próxima execução: %s"
 
 #. module: ptplus_edi
 #. odoo-python
 #: code:addons/ptplus_edi/models/account_edi_xml_cius_pt.py:0
-msgid ""
-"The {vat_number} VAT number must be preceded by the {country_code} country "
-"code"
-msgstr ""
-"O NIF {vat_number} deve ser precedido pelo código do país {country_code}"
+msgid "The {vat_number} VAT number must be preceded by the {country_code} country code"
+msgstr "O NIF {vat_number} deve ser precedido pelo código do país {country_code}"
+
+#. module: ptplus_edi
+#: model_terms:ir.ui.view,arch_db:ptplus_edi.view_move_form_edi_pt
+msgid "This e-invoice will be sent"
+msgstr "Esta fatura eletrónica será enviada"
 
 #. module: ptplus_edi
 #. odoo-python
@@ -187,97 +219,16 @@ msgstr "entrega"
 #. module: ptplus_edi
 #: model:ir.model.fields,field_description:ptplus_edi.field_res_partner__invoice_edi_format
 #: model:ir.model.fields,field_description:ptplus_edi.field_res_users__invoice_edi_format
-#, fuzzy
-#| msgid "EDI format"
 msgid "eInvoice format"
-msgstr "Formato EDI"
+msgstr "Formato de Fatura Eletrónica"
+
+#. module: ptplus_edi
+#: model_terms:ir.ui.view,arch_db:ptplus_edi.view_move_form_edi_pt
+msgid "on the next run of the scheduled sending."
+msgstr "na próxima execução do envio agendado."
 
 #. module: ptplus_edi
 #. odoo-python
 #: code:addons/ptplus_edi/models/account_edi_xml_cius_pt.py:0
 msgid "supplier"
 msgstr "fornecedor"
-
-#~ msgid ""
-#~ "Couldn't create the CIUS-PT XML file for document {name} (id {id}). "
-#~ "Please check the list of detected errors, fix them and try again. If the "
-#~ "error persists, contact your technical support team.\n"
-#~ "\n"
-#~ "{error}"
-#~ msgstr ""
-#~ "Não foi possível criar o arquivo XML CIUS-PT para o documento {name} (id "
-#~ "{id}). Verifique a lista de erros detetados, corrija-os e tente "
-#~ "novamente. Se o erro persistir, por favor, entre em contato com a equipe "
-#~ "de suporte técnico.\n"
-#~ "\n"
-#~ "{error}"
-
-#~ msgid "Default EDI Format"
-#~ msgstr "Formato EDI Padrão"
-
-#~ msgid "EDI Broker"
-#~ msgstr "Broker EDI"
-
-#~ msgid "Electronic Document for an account.move"
-#~ msgstr "Documento Eletrónico para uma account.move"
-
-#~ msgid "Electronic Invoicing (PT)"
-#~ msgstr "Facturação Electrónica (PT)"
-
-#~ msgid "Journal"
-#~ msgstr "Diário"
-
-#~ msgid "Journal %s has more than one CIUS-PT EDI options enabled."
-#~ msgstr "O diário %s tem mais de uma opção EDI CIUS-PT habilitada."
-
-#~ msgid "Report Action"
-#~ msgstr "Ação de Relatório"
-
-#~ msgid ""
-#~ "The Portuguese electronic invoicing broker associated with the document"
-#~ msgstr "O broker de faturação eletrónica portuguesa associado ao documento"
-
-#~ msgid ""
-#~ "The default electronic invoicing format/broker associated with the "
-#~ "partner. If set, invoices created for this partner will have the journal "
-#~ "field set with the first sales journal configured with the selected "
-#~ "format/broker."
-#~ msgstr ""
-#~ "O formato/broker de faturação eletrónica predefinido associado ao "
-#~ "parceiro. Se definido, as faturas criadas para este parceiro terão o "
-#~ "campo diário definido com o primeiro diário de vendas configurado com o "
-#~ "formato/broker selecionado."
-
-#~ msgid "The delivery address should be included."
-#~ msgstr "O endereço de entrega deve ser incluído."
-
-#~ msgid "The field 'City' is required on the delivery address."
-#~ msgstr "O campo \"Cidade\" é obrigatório no endereço de entrega."
-
-#~ msgid "The field 'Street' is required on the delivery address."
-#~ msgstr "O campo \"Rua\" é obrigatório no endereço de entrega."
-
-#~ msgid "The field 'Zip Code' is required on the delivery address."
-#~ msgstr "O campo 'Código Postal' é obrigatório no endereço de entrega."
-
-#~ msgid "Too many CIUS-PT brokers"
-#~ msgstr "Demasiados brokers CIUS-PT"
-
-#~ msgid "Display Name"
-#~ msgstr "Nome a Apresentar"
-
-#~ msgid "ID"
-#~ msgstr "ID"
-
-#~ msgid "Last Modified on"
-#~ msgstr "Última Modificação em"
-
-#~ msgid ""
-#~ "The broker to which the document will be transmitted to or Manual if you "
-#~ "just want to create the XML file (to upload manually). If left empty, no "
-#~ "file will be created which will ease up the invoicing process."
-#~ msgstr ""
-#~ "O broker para o qual o documento será transmitido ou Manual se você "
-#~ "quiser apenas criar o arquivo XML (para carregar manualmente). Se ficar "
-#~ "em branco, não será criado nenhum ficheiro que facilite o processo de "
-#~ "faturação."

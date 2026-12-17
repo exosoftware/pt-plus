@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-04-19 17:23+0000\n"
+"POT-Creation-Date: 2026-11-23 12:34+0000\n"
 "PO-Revision-Date: 2024-04-19 18:27+0100\n"
 "Last-Translator: Pedro Castro Silva <pedrocs@exo.pt>\n"
 "Language-Team: Portuguese <https://translation.exosoftware.pt/projects/"
@@ -29,9 +29,19 @@ msgid "Companies"
 msgstr "Empresas"
 
 #. module: ptplus_account_debit_note
+#: model:ir.model.fields,help:ptplus_account_debit_note.field_account_debit_note__l10n_pt_vat_adjustment
+msgid ""
+"Create a debit note that only corrects the VAT of the invoice lines, for "
+"instance after a wrong VAT rate. Choose the corrected VAT rate on each line "
+"of the new debit note."
+msgstr ""
+"Cria uma nota de débito que só corrige o IVA das linhas da fatura, por "
+"exemplo depois de uma taxa de IVA errada. Escolha a taxa de IVA corrigida em "
+"cada linha da nova nota de débito."
+
+#. module: ptplus_account_debit_note
 #. odoo-python
 #: code:addons/ptplus_account_debit_note/models/res_company.py:0
-#, python-format
 msgid "Debit Note"
 msgstr "Nota de Débito"
 
@@ -39,6 +49,21 @@ msgstr "Nota de Débito"
 #: model:ir.model,name:ptplus_account_debit_note.model_account_move
 msgid "Journal Entry"
 msgstr "Lançamento de Diário"
+
+#. module: ptplus_account_debit_note
+#: model:ir.model,name:ptplus_account_debit_note.model_account_move_line
+msgid "Journal Item"
+msgstr "Item do Diário"
+
+#. module: ptplus_account_debit_note
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_account_debit_note__l10n_pt_vat_adjustment_available
+msgid "L10N Pt Vat Adjustment Available"
+msgstr ""
+
+#. module: ptplus_account_debit_note
+#: model:ir.model.fields,field_description:ptplus_account_debit_note.field_account_debit_note__l10n_pt_vat_adjustment
+msgid "VAT Rate Correction"
+msgstr "Correção Taxa IVA"
 
 #~ msgid "Display Name"
 #~ msgstr "Nome"

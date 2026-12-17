@@ -12,6 +12,20 @@
                     widget="boolean_toggle"
                     readonly="state != 'select'"
                 />
+                <label for="account_code_from" string="Accounts" />
+                <div class="o_row" name="account_code_range">
+                    <field
+                        name="account_code_from"
+                        placeholder="1"
+                        readonly="state != 'select'"
+                    />
+                    <span>to</span>
+                    <field
+                        name="account_code_to"
+                        placeholder="999"
+                        readonly="state != 'select'"
+                    />
+                </div>
             </group>
             <group name="main" position="after">
                 <group
@@ -26,6 +40,8 @@
                         <field name="show_partner_breakdown" widget="boolean_toggle" />
                         <label class="ps-5" for="show_product_breakdown" />
                         <field name="show_product_breakdown" widget="boolean_toggle" />
+                        <label class="ps-5" for="hide_zero_balance" />
+                        <field name="hide_zero_balance" widget="boolean_toggle" />
                     </div>
                 </group>
             </group>

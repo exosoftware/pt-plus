@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-14 16:27+0000\n"
+"POT-Creation-Date: 2026-11-23 12:33+0000\n"
 "PO-Revision-Date: 2023-06-13 10:06+0000\n"
 "Last-Translator: Pedro Castro Silva <pedrocs@exo.pt>\n"
 "Language-Team: French <https://translation.exosoftware.pt/projects/portugal-"
@@ -20,20 +20,80 @@ msgstr ""
 
 #. module: ptplus_account_credit_note
 #. odoo-python
+#: code:addons/ptplus_account_credit_note/wizards/account_move_reversal.py:0
+msgid ""
+"A VAT rate correction only creates a credit note: use the 'Reverse' button."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/account_move.py:0
+msgid ""
+"A rappel credit note must carry a reference describing the rebate basis."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model,name:ptplus_account_credit_note.model_account_move_reversal
+msgid "Account Move Reversal"
+msgstr "Extourne de la pièce comptable"
+
+#. module: ptplus_account_credit_note
+#: model:ir.model.fields,field_description:ptplus_account_credit_note.field_account_move_line__l10n_pt_vat_adjustment_base
+msgid "Adjusted Base"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model.fields,field_description:ptplus_account_credit_note.field_account_move_line__l10n_pt_vat_adjustment_amount
+msgid "Adjusted VAT"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model.fields,help:ptplus_account_credit_note.field_res_company__l10n_pt_vat_adjustment_product_id
+msgid ""
+"Archived product of the VAT adjustment lines of credit and debit notes. "
+"Created on the first VAT adjustment of the company."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/account_move.py:0
+msgid "Choose the corrected VAT rate of line '%s', or remove the line."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model,name:ptplus_account_credit_note.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model.fields,field_description:ptplus_account_credit_note.field_account_move_line__l10n_pt_vat_corrected_tax_id
+msgid "Corrected VAT"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
 #: code:addons/ptplus_account_credit_note/models/account_move.py:0
 msgid "Correction document date can't be before the origin invoice date"
 msgstr ""
 "La date du document rectifé ne peut pas être inférieur à la facture d'origine"
 
 #. module: ptplus_account_credit_note
+#: model:ir.model.fields,help:ptplus_account_credit_note.field_account_move_reversal__l10n_pt_vat_adjustment
+msgid ""
+"Create a credit note that only corrects the VAT of the invoice lines, for "
+"instance after a wrong VAT rate. Choose the corrected VAT rate on each line "
+"of the new credit note."
+msgstr ""
+
+#. module: ptplus_account_credit_note
 #. odoo-python
 #: code:addons/ptplus_account_credit_note/models/account_move.py:0
 msgid ""
-"Credit note line '%s' contains a value that exceeds the remaining threshold "
-"of %s."
+"Credit note line '%(line_name)s' contains a value that exceeds the remaining "
+"threshold of %(remaining)s."
 msgstr ""
-"La ligne de notes de crédit \"%s\" contient une valeur qui dépasse le seuil "
-"restant de %s."
+"La ligne de notes de crédit \"%(line_name)s\" contient une valeur qui dépasse "
+"le seuil restant de %(remaining)s."
 
 #. module: ptplus_account_credit_note
 #. odoo-python
@@ -84,9 +144,40 @@ msgid "Journal Item"
 msgstr "Article de journal"
 
 #. module: ptplus_account_credit_note
+#: model:ir.model.fields,field_description:ptplus_account_credit_note.field_account_move_reversal__l10n_pt_vat_adjustment_available
+msgid "L10N Pt Vat Adjustment Available"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/account_move.py:0
+msgid ""
+"On a credit note, the corrected VAT rate of line '%s' must be lower than the "
+"applied rate."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/account_move.py:0
+msgid ""
+"On a debit note, the corrected VAT rate of line '%s' must be higher than the "
+"applied rate."
+msgstr ""
+
+#. module: ptplus_account_credit_note
 #: model:ir.model.fields,field_description:ptplus_account_credit_note.field_account_bank_statement_line__l10n_pt_origin_move_date
 #: model:ir.model.fields,field_description:ptplus_account_credit_note.field_account_move__l10n_pt_origin_move_date
 msgid "Origin Move Date"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model,name:ptplus_account_credit_note.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model,name:ptplus_account_credit_note.model_product_product
+msgid "Product Variant"
 msgstr ""
 
 #. module: ptplus_account_credit_note
@@ -94,6 +185,35 @@ msgstr ""
 #: model:ir.model.fields,field_description:ptplus_account_credit_note.field_account_move__l10n_pt_rappel_credit_note
 msgid "Rappel Cred. Note"
 msgstr "Note de Crédit de Rappel"
+
+#. module: ptplus_account_credit_note
+#: model:ir.model,name:ptplus_account_credit_note.model_account_tax
+msgid "Tax"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model.fields,help:ptplus_account_credit_note.field_account_move_line__l10n_pt_vat_adjustment_base
+msgid ""
+"Taxable amount of the original invoice line on which the VAT is corrected."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/product.py:0
+msgid "The VAT adjustment product can't be deleted."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/product.py:0
+msgid "The VAT adjustment product must stay archived."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model.fields,help:ptplus_account_credit_note.field_account_move_line__l10n_pt_vat_corrected_tax_id
+msgid ""
+"The VAT rate that should have been applied on the original invoice line."
+msgstr ""
 
 #. module: ptplus_account_credit_note
 #: model:ir.model.fields,help:ptplus_account_credit_note.field_account_bank_statement_line__l10n_pt_origin_move_date
@@ -106,14 +226,87 @@ msgstr ""
 #. odoo-python
 #: code:addons/ptplus_account_credit_note/models/account_move.py:0
 msgid ""
+"The description of VAT adjustment line '%s' must state the corrected VAT "
+"rate."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/account_move.py:0
+msgid ""
+"The price, discount and taxes of VAT adjustment line '%s' can't be changed."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/account_move.py:0
+msgid ""
 "The unit of measure on credit note line '%s' is different from the one in "
 "the original invoice"
 msgstr ""
 "L'unité de mesure de la ligne de note de crédit \"%s\" est différente de "
 "celle de la facture originale"
 
-#~ msgid "Account Move Reversal"
-#~ msgstr "Extourne de la pièce comptable"
+#. module: ptplus_account_credit_note
+#: model:ir.model.fields,help:ptplus_account_credit_note.field_account_bank_statement_line__l10n_pt_vat_adjustment
+#: model:ir.model.fields,help:ptplus_account_credit_note.field_account_move__l10n_pt_vat_adjustment
+msgid "This document has lines that only correct the VAT of an invoice."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model.fields,help:ptplus_account_credit_note.field_account_move_line__l10n_pt_vat_adjustment
+msgid "This line only corrects the VAT of the original invoice line."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/res_company.py:0
+#: model:ir.model.fields,field_description:ptplus_account_credit_note.field_account_bank_statement_line__l10n_pt_vat_adjustment
+#: model:ir.model.fields,field_description:ptplus_account_credit_note.field_account_move__l10n_pt_vat_adjustment
+#: model:ir.model.fields,field_description:ptplus_account_credit_note.field_account_move_line__l10n_pt_vat_adjustment
+msgid "VAT Adjustment"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model.fields,field_description:ptplus_account_credit_note.field_res_company__l10n_pt_vat_adjustment_product_id
+msgid "VAT Adjustment Product"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model.fields,field_description:ptplus_account_credit_note.field_account_move_reversal__l10n_pt_vat_adjustment
+msgid "VAT Rate Correction"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/account_move.py:0
+msgid ""
+"VAT adjustment line '%(line_name)s' exceeds the VAT still open on the "
+"original invoice line, %(remaining)s."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/account_move.py:0
+msgid "VAT adjustment line '%s' is not related to the original invoice."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#: model:ir.model.fields,help:ptplus_account_credit_note.field_account_move_line__l10n_pt_vat_adjustment_amount
+msgid "VAT difference between the applied and the corrected rates."
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/account_move_line.py:0
+msgid "VAT rate correction"
+msgstr ""
+
+#. module: ptplus_account_credit_note
+#. odoo-python
+#: code:addons/ptplus_account_credit_note/models/account_move_line.py:0
+msgid "VAT rate correction to %(rate)s"
+msgstr ""
 
 #~ msgid "Display Name"
 #~ msgstr "Nom"

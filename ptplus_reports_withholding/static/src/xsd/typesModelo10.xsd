@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<xs:schema targetNamespace="http://www.at.gov.pt/schemas/Modelo10"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="http://www.at.gov.pt/schemas/Modelo10"
+           elementFormDefault="qualified" attributeFormDefault="unqualified">
+
+    <xs:simpleType name="NIFType">
+        <xs:restriction base="xs:long">
+            <xs:whiteSpace value="collapse"/>
+            <xs:fractionDigits value="0"/>
+            <xs:pattern value="[0-9]{9}"/>
+            <xs:minInclusive value="100000000"/>
+            <xs:maxInclusive value="999999999"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Cat_Anos">
+        <xs:restriction base="xs:long">
+            <xs:totalDigits value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Cat_Justo_Impedimento">
+        <xs:restriction base="xs:string">
+            <xs:length value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Cat_Local_Rendimento">
+        <xs:restriction base="xs:string">
+            <xs:maxLength value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Cat_Tipo_Rendimento">
+        <xs:restriction base="xs:string">
+            <xs:maxLength value="3"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="TipoDeclLong">
+        <xs:restriction base="xs:long">
+            <xs:enumeration id="OP1" value="1" />
+            <xs:enumeration id="OP2" value="2" />
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TipoSimNao">
+        <xs:restriction base="xs:long">
+            <xs:enumeration id="OP_NAO" value="0" />
+            <xs:enumeration id="OP_SIM" value="1" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="SF">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z0-9]{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="IBANType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z0-9]{6,45}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="Num_Anos">
+        <xs:restriction base="xs:long">
+            <xs:totalDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Types Monetários   -->
+
+    <xs:simpleType name="ValorType11_2">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="2"/>
+            <xs:totalDigits value="13"/>
+            <xs:minExclusive value="0.00"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ValorType12_2">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="2"/>
+            <xs:totalDigits value="14"/>
+            <xs:minExclusive value="0.00"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ValorType13_2">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="2"/>
+            <xs:totalDigits value="15"/>
+            <xs:minExclusive value="0.00"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>

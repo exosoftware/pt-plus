@@ -8,7 +8,7 @@
     "name": "Portugal - E-invoicing CIUS-PT",
     "category": "Accounting/Localizations/EDI",
     "summary": "Portuguese e-invoicing (CIUS-PT 2.1.1)",
-    "version": "18.0.2.0.1",
+    "version": "18.0.2.1.0",
     "author": "Exo Software",
     "website": "https://exosoftware.pt",
     "depends": [
@@ -19,6 +19,7 @@
         "sale",
     ],
     "data": [
+        "data/ir_cron.xml",
         "views/account_move_views.xml",
         "views/report_invoice.xml",
         "views/res_config_settings_views.xml",

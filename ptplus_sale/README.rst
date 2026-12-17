@@ -33,6 +33,33 @@ Available soon.
 Changelog
 =========
 
+5.1.9 (2026-12-10)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- On the SAF-T file, invoices now reference the sales document they were
+  created from.
+- Sector specific working documents, such as the insurance premium receipts,
+  can now keep their own document type when they are confirmed, instead of
+  becoming an order.
+
+5.1.8 (2026-11-18)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Printing the multi-way sale document for a quotation that was never issued now
+  shows a clear message. Before, it failed with a technical error.
+
+5.1.7 (2026-11-09)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Quotations and orders with a withholding tax can now be confirmed. Before,
+  the confirmation stopped with an error.
+
 5.1.6 (2026-09-09)
 ~~~~~~~~~~~~~~~~~~
 

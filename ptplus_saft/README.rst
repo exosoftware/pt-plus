@@ -32,6 +32,27 @@ Known issues / Roadmap
 Changelog
 =========
 
+4.5.1 (2026-12-09)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- A customer receipt in a foreign currency can again be reconciled with its
+  invoice, and the SAF-T of a period with such receipts is exported again.
+  Before, both operations stopped with the error "The content of element
+  'ns:Payment' is not complete", because the SAF-T reported the original
+  currency and the exchange rate of the receipt in the wrong position.
+
+4.5.0 (2026-11-12)
+~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- In the SAF-T, the lines of an invoice that replaces another one, cancelled
+  because of a formal error, identify the replaced invoice and its date as
+  their originating document. When a replacement invoice is itself cancelled
+  and replaced, the new one still identifies the invoice first issued.
+
 4.4.7 (2026-10-26)
 ~~~~~~~~~~~~~~~~~~
 

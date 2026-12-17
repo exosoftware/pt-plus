@@ -26,6 +26,28 @@ Available soon.
 Changelog
 =========
 
+5.1.0 (2026-11-20)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- New "VAT Rate Correction" option when you create a credit note from a
+  customer invoice or a vendor bill. It creates a credit note that only
+  corrects the VAT, for instance after a wrong VAT rate, as the Ofício-Circulado
+  n.º 25120/2026 requires. Each line refers to the invoice line it corrects,
+  has no taxable amount and carries only the VAT difference.
+- On the draft credit note, choose the corrected VAT rate of each line and
+  remove the lines that need no adjustment. The line description then states
+  the corrected VAT rate, for instance "VAT rate correction to 6%".
+- A credit note can't be posted while a line has no corrected VAT rate, when
+  the corrected rate is not lower than the applied one, or when it adjusts
+  more VAT than the invoice line still has.
+- The adjustment lines use the archived product "VAT Adjustment", created on
+  the first VAT adjustment of the company. This product can't be deleted nor
+  restored.
+- A VAT adjustment does not reduce the quantity that later credit notes of
+  the same invoice can return.
+
 5.0.1 (2026-06-24)
 ~~~~~~~~~~~~~~~~~~~
 
