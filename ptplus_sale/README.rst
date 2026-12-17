@@ -33,6 +33,16 @@ Available soon.
 Changelog
 =========
 
+5.1.10 (2026-12-17)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Quotations and other working documents with a stamp duty at 0% on a line can
+  now be issued. Before, the validation of the SAF-T data stopped the issue:
+  the line took the stamp duty exemption as its tax exemption code. As on the
+  invoices, the line is now reported as not subject (``M99``).
+
 5.1.9 (2026-12-10)
 ~~~~~~~~~~~~~~~~~~
 
