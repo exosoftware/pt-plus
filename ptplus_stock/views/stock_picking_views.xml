@@ -10,7 +10,7 @@
                     class="alert alert-danger"
                     role="alert"
                     style="margin-bottom:0;"
-                    invisible="not system_entry_date or l10n_pt_delivery_code or not l10n_pt_is_national"
+                    invisible="not system_entry_date or l10n_pt_delivery_code or not l10n_pt_is_national or source_billing == 'I'"
                 >
                     <div class="o_row">
                         This document was NOT reported to the Tax Authority, as legally required. You may be fined if you proceed with the transportation.
@@ -30,14 +30,14 @@
                     groups="stock.group_stock_user"
                     type="object"
                     class="oe_highlight"
-                    invisible="state != 'done' or system_entry_date or not source_billing"
+                    invisible="state != 'done' or not source_billing or fiscal_document_status or (system_entry_date and source_billing != 'I')"
                 />
                 <button
                     name="action_send_deliveryslip"
                     string="Send Deliveryslip"
                     groups="stock.group_stock_user"
                     type="object"
-                    invisible="not system_entry_date"
+                    invisible="not system_entry_date or state != 'done'"
                 />
             </xpath>
             <!--
@@ -52,6 +52,13 @@
             <field name="origin" position="after">
                 <field name="source_billing" invisible="1" />
                 <field name="system_entry_date" invisible="1" />
+                <field name="fiscal_document_status" invisible="1" />
+                <field
+                    name="source_billing"
+                    groups="ptplus.group_show_source_billing_pt"
+                    invisible="not source_billing"
+                    readonly="state in ['done', 'cancel']"
+                />
                 <field name="l10n_pt_is_national" invisible="1" />
                 <field name="picking_type_code" invisible="1" />
                 <field
@@ -82,21 +89,50 @@
                             />
                             <field
                                 name="l10n_pt_delivery_code"
-                                readonly="system_entry_date"
+                                readonly="fiscal_document_status or (system_entry_date and source_billing != 'I')"
                             />
                         </group>
                         <group>
                             <field
                                 name="l10n_pt_delivery_start"
-                                readonly="system_entry_date"
+                                readonly="fiscal_document_status or (system_entry_date and source_billing != 'I')"
                             />
                             <field
                                 name="l10n_pt_delivery_end"
-                                readonly="system_entry_date"
+                                readonly="fiscal_document_status or (system_entry_date and source_billing != 'I')"
                             />
                             <field
                                 name="l10n_pt_license_plate"
-                                readonly="system_entry_date"
+                                readonly="fiscal_document_status or (system_entry_date and source_billing != 'I')"
+                            />
+                        </group>
+                    </group>
+                </page>
+                <page
+                    string="Integration Info"
+                    name="integration_info"
+                    invisible="source_billing != 'I'"
+                >
+                    <group>
+                        <group>
+                            <field
+                                name="integration_doc_number"
+                                required="source_billing == 'I'"
+                                readonly="state in ['done', 'cancel']"
+                            />
+                            <field
+                                name="system_entry_date"
+                                required="source_billing == 'I'"
+                                readonly="state in ['done', 'cancel']"
+                            />
+                            <field
+                                name="hash"
+                                required="source_billing == 'I' and hash_control"
+                                readonly="state in ['done', 'cancel']"
+                            />
+                            <field
+                                name="hash_control"
+                                readonly="state in ['done', 'cancel']"
                             />
                         </group>
                     </group>
@@ -116,7 +152,7 @@
                     name="pt_unreported"
                     string="Unreported to Tax Authorities"
                     domain="[('system_entry_date','!=', False), ('l10n_pt_delivery_code', '=', False),
-                             ('l10n_pt_is_national', '=', True)]"
+                             ('l10n_pt_is_national', '=', True), ('source_billing', '!=', 'I')]"
                     help="The transport document has been issued but it is yet to be reported to the tax authorities"
                 />
             </xpath>

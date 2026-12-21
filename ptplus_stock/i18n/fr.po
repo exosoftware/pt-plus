@@ -327,6 +327,18 @@ msgid "Display Name"
 msgstr "Nom"
 
 #. module: ptplus_stock
+#. odoo-python
+#: code:addons/ptplus_stock/models/stock_picking.py:0
+msgid ""
+"Document %s integrates a transport document issued in another system. Fill "
+"in the Date Issued and the Document Validation Timestamp of the original "
+"document."
+msgstr ""
+"Le document %s intègre un document de transport émis dans un autre "
+"système. Renseignez la Date d'émission et l'Horodatage de la validation "
+"du document d'origine."
+
+#. module: ptplus_stock
 #: model_terms:ir.ui.view,arch_db:ptplus_stock.view_picking_form
 msgid "Document Type"
 msgstr "Type de Document"
@@ -456,6 +468,11 @@ msgstr "Nº de Série du Doc. Integré"
 #, python-format
 msgid "Internal Transfer"
 msgstr "Transfert Interne"
+
+#. module: ptplus_stock
+#: model_terms:ir.ui.view,arch_db:ptplus_stock.view_picking_form
+msgid "Integration Info"
+msgstr "Intégration"
 
 #. module: ptplus_stock
 #: model:ir.actions.act_window,name:ptplus_stock.action_wizard_inventory_statement

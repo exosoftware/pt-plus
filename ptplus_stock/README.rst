@@ -32,6 +32,20 @@ The end-of-year stock reporting is not yet valued.
 Changelog
 =========
 
+5.1.16 (2026-12-17)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- A transport document issued in another system, such as the Portal das
+  Finanças, can now be registered on a transfer with an integration series, so
+  the goods leave the stock without issuing a second document. The transfer
+  shows the Source Method and an Integration Info tab for the number, the
+  system entry date and the signature of the original document. It is not
+  reported again to the Tax Authority, keeps the delivery start entered by the
+  user, and goes into the SAF-T and the invoices with the number of the
+  original document. Before, these transfers could not be validated.
+
 5.1.15 (2026-12-04)
 ~~~~~~~~~~~~~~~~~~~
 

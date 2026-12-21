@@ -23,6 +23,15 @@ Available soon.
 Changelog
 =========
 
+4.1.3 (2026-12-21)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- The tax offices no longer make the Odoo automated tests fail, for instance in
+  the development builds of Odoo.sh. The name shown for a tax office does not
+  change.
+
 4.1.2 (2026-11-24)
 ~~~~~~~~~~~~~~~~~~~
 

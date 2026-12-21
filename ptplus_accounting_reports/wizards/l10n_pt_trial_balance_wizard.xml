@@ -18,12 +18,14 @@
                         name="account_code_from"
                         placeholder="1"
                         readonly="state != 'select'"
+                        required="account_code_to"
                     />
                     <span>to</span>
                     <field
                         name="account_code_to"
                         placeholder="999"
                         readonly="state != 'select'"
+                        required="account_code_from"
                     />
                 </div>
             </group>
@@ -31,19 +33,44 @@
                 <group
                     name="trial_balance_options"
                     string="Options"
-                    invisible="state != 'select'"
+                    invisible="state in ('done', 'submit')"
                 >
                     <div class="o_row" colspan="2">
                         <label for="before_pl_calculation" />
-                        <field name="before_pl_calculation" widget="boolean_toggle" />
+                        <field
+                            name="before_pl_calculation"
+                            widget="boolean_toggle"
+                            readonly="state != 'select'"
+                        />
                         <label class="ps-5" for="show_partner_breakdown" />
-                        <field name="show_partner_breakdown" widget="boolean_toggle" />
+                        <field
+                            name="show_partner_breakdown"
+                            widget="boolean_toggle"
+                            readonly="state != 'select'"
+                        />
                         <label class="ps-5" for="show_product_breakdown" />
-                        <field name="show_product_breakdown" widget="boolean_toggle" />
+                        <field
+                            name="show_product_breakdown"
+                            widget="boolean_toggle"
+                            readonly="state != 'select'"
+                        />
                         <label class="ps-5" for="hide_zero_balance" />
-                        <field name="hide_zero_balance" widget="boolean_toggle" />
+                        <field
+                            name="hide_zero_balance"
+                            widget="boolean_toggle"
+                            readonly="state != 'select'"
+                        />
+                        <label class="ps-5" for="hide_no_movement" />
+                        <field
+                            name="hide_no_movement"
+                            widget="boolean_toggle"
+                            readonly="state != 'select'"
+                        />
                     </div>
                 </group>
+            </group>
+            <group name="options" position="attributes">
+                <attribute name="invisible">1</attribute>
             </group>
             <notebook name="main_block" position="inside">
                 <page name="Statement Lines" string="Accounts">

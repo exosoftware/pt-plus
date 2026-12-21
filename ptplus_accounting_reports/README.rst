@@ -35,6 +35,26 @@ Available soon.
 Changelog
 =========
 
+1.13.0 (2026-12-17)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- The Trial Balance has a new "Hide Lines Without Movements" option, which
+  leaves out the accounts, partners and products without any debit or credit
+  in the period, even if they have an initial balance.
+
+**Improvement**
+
+- "Hide Zero Balances" in the Trial Balance now leaves out the accounts,
+  partners and products whose debits and credits of the period cancel each
+  other out, even if they have a final balance because of their initial
+  balance. The ones without movements in the period are left out as well.
+- In the account range of the Trial Balance, the end account is now required
+  once the start account is set.
+- The options of the Trial Balance stay visible, read-only, after computing
+  it, so the computed statement shows which ones were chosen.
+
 1.12.0 (2026-12-15)
 ~~~~~~~~~~~~~~~~~~~
 

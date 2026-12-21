@@ -52,6 +52,17 @@ Available soon.
 Changelog
 =========
 
+5.4.2 (2026-12-21)
+~~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- The legal depreciation rate of an asset now shows its code before its name,
+  as in the list of suggestions, for instance "0005 Construções: Construções de
+  tijolo, pedra ou betão".
+- The legal depreciation rates no longer make the Odoo automated tests fail, for
+  instance in the development builds of Odoo.sh.
+
 5.4.1 (2026-12-15)
 ~~~~~~~~~~~~~~~~~~~
 
