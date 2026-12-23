@@ -51,6 +51,15 @@ The self-billing series registration webservices are not yet implemented.
 Changelog
 =========
 
+5.0.1 (2026-12-09)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- The module now installs in databases where the Odoo electronic invoicing
+  module (UBL/CII) is not up to date. Before, the installation stopped with
+  an error about a missing view.
+
 5.0.0 (2023-11-16)
 ~~~~~~~~~~~~~~~~~~~
 

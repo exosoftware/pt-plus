@@ -20,7 +20,10 @@
                     t-set="pt_pickings"
                     t-value="o.picking_ids.filtered(lambda p: p.system_entry_date)"
                 />
-                <div t-if="pt_pickings" t-out="', '.join(pt_pickings.mapped('name'))" />
+                <div
+                    t-if="pt_pickings"
+                    t-out="', '.join(pt_pickings.mapped(lambda p: p.pt_get_no()))"
+                />
                 <div t-else="" t-field="o.invoice_origin" />
             </div>
         </xpath>

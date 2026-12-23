@@ -10,7 +10,7 @@
     "author": "Exo Software",
     "website": "https://exosoftware.pt",
     "category": "Localization",
-    "version": "20.0.5.1.17",
+    "version": "20.0.5.1.18",
     "depends": [
         "ptplus_saft",
         "stock_picking_invoice_link",

@@ -88,6 +88,11 @@ msgid ""
 msgstr ""
 
 #. module: ptplus_accounting_reports
+#: model_terms:ir.ui.view,arch_db:ptplus_accounting_reports.l10n_pt_trial_balance_wizard_form
+msgid "<span>to</span>"
+msgstr ""
+
+#. module: ptplus_accounting_reports
 #: model:ir.model.fields,help:ptplus_accounting_reports.field_l10n_pt_vat_periodic_statement_wizard__recap_stmt_log_id
 msgid ""
 "A valid and reported statement found in the dataport logs. The system will "
@@ -138,6 +143,18 @@ msgstr ""
 #: code:addons/ptplus_accounting_reports/wizards/l10n_pt_equity_changes_wizard.py:0
 #: model_terms:ir.ui.view,arch_db:ptplus_accounting_reports.l10n_pt_trial_balance_wizard_form
 msgid "Accounts"
+msgstr ""
+
+#. module: ptplus_accounting_reports
+#. odoo-python
+#: code:addons/ptplus_accounting_reports/wizards/l10n_pt_trial_balance_wizard.py:0
+msgid "Accounts %(code_from)s to %(code_to)s"
+msgstr ""
+
+#. module: ptplus_accounting_reports
+#. odoo-python
+#: code:addons/ptplus_accounting_reports/wizards/l10n_pt_trial_balance_wizard.py:0
+msgid "Accounts up to %s"
 msgstr ""
 
 #. module: ptplus_accounting_reports
@@ -1533,6 +1550,13 @@ msgid "Financial"
 msgstr ""
 
 #. module: ptplus_accounting_reports
+#: model:ir.model.fields,help:ptplus_accounting_reports.field_l10n_pt_trial_balance_wizard__account_code_from
+msgid ""
+"First account of the range to report, e.g. 21. When set, the To Account is "
+"required."
+msgstr ""
+
+#. module: ptplus_accounting_reports
 #: model:ir.model.fields,field_description:ptplus_accounting_reports.field_l10n_pt_balance_sheet_wizard__format
 #: model:ir.model.fields,field_description:ptplus_accounting_reports.field_l10n_pt_depreciation_and_amortization_wizard__format
 #: model:ir.model.fields,field_description:ptplus_accounting_reports.field_l10n_pt_equity_changes_wizard__format
@@ -1558,6 +1582,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ptplus_accounting_reports.field_l10n_pt_vat_periodic_statement_wizard_line__formula
 #: model:ir.model.fields,field_description:ptplus_accounting_reports.field_l10n_pt_vat_recap_statement_wizard_line__formula
 msgid "Formula"
+msgstr ""
+
+#. module: ptplus_accounting_reports
+#: model:ir.model.fields,field_description:ptplus_accounting_reports.field_l10n_pt_trial_balance_wizard__account_code_from
+msgid "From Account"
 msgstr ""
 
 #. module: ptplus_accounting_reports
@@ -1601,6 +1630,16 @@ msgstr ""
 #. module: ptplus_accounting_reports
 #: model:ir.model.fields,field_description:ptplus_accounting_reports.field_l10n_pt_vat_periodic_statement_wizard__has_operations_without_tax
 msgid "Has Operations Without Tax"
+msgstr ""
+
+#. module: ptplus_accounting_reports
+#: model:ir.model.fields,field_description:ptplus_accounting_reports.field_l10n_pt_trial_balance_wizard__hide_no_movement
+msgid "Hide Lines Without Movements"
+msgstr ""
+
+#. module: ptplus_accounting_reports
+#: model:ir.model.fields,field_description:ptplus_accounting_reports.field_l10n_pt_trial_balance_wizard__hide_zero_balance
+msgid "Hide Zero Balances"
 msgstr ""
 
 #. module: ptplus_accounting_reports
@@ -1964,8 +2003,25 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: ptplus_accounting_reports
+#: model:ir.model.fields,help:ptplus_accounting_reports.field_l10n_pt_trial_balance_wizard__hide_no_movement
+msgid ""
+"Leave out only the accounts, partners and products without any debit or "
+"credit in the period, even if they have an initial balance. The ones whose "
+"debits and credits cancel each other out are still shown."
+msgstr ""
+
+#. module: ptplus_accounting_reports
 #: model:ir.model.fields,help:ptplus_accounting_reports.field_l10n_pt_trial_balance_wizard__before_pl_calculation
 msgid "Leave out the P/L calculation entries of the period"
+msgstr ""
+
+#. module: ptplus_accounting_reports
+#: model:ir.model.fields,help:ptplus_accounting_reports.field_l10n_pt_trial_balance_wizard__hide_zero_balance
+msgid ""
+"Leave out the accounts, partners and products whose debits and credits of "
+"the period cancel each other out, even if they have a final balance because "
+"of their initial balance. The ones without any movement in the period are "
+"left out as well."
 msgstr ""
 
 #. module: ptplus_accounting_reports
@@ -2470,6 +2526,13 @@ msgid "Region"
 msgstr ""
 
 #. module: ptplus_accounting_reports
+#: model:ir.model.fields,help:ptplus_accounting_reports.field_l10n_pt_trial_balance_wizard__account_code_to
+msgid ""
+"Report only the accounts up to this code, e.g. 22 includes all the accounts "
+"starting with 22"
+msgstr ""
+
+#. module: ptplus_accounting_reports
 #: model:ir.model.fields,help:ptplus_accounting_reports.field_l10n_pt_vat_periodic_statement_wizard__previous_stmt_log_id
 msgid ""
 "Reported VAT periodic statement of the previous period, found in the "
@@ -2629,6 +2692,12 @@ msgstr ""
 #. module: ptplus_accounting_reports
 #: model:ir.model.fields,help:ptplus_accounting_reports.field_l10n_pt_vat_periodic_statement_wizard__request_refund
 msgid "Set True if you wish to request a VAT refund (if any)"
+msgstr ""
+
+#. module: ptplus_accounting_reports
+#. odoo-python
+#: code:addons/ptplus_accounting_reports/wizards/l10n_pt_trial_balance_wizard.py:0
+msgid "Set the account the range ends at, e.g. 22."
 msgstr ""
 
 #. module: ptplus_accounting_reports
@@ -3036,6 +3105,12 @@ msgstr ""
 
 #. module: ptplus_accounting_reports
 #. odoo-python
+#: code:addons/ptplus_accounting_reports/wizards/l10n_pt_trial_balance_wizard.py:0
+msgid "The account range must start before it ends."
+msgstr ""
+
+#. module: ptplus_accounting_reports
+#. odoo-python
 #: code:addons/ptplus_accounting_reports/wizards/l10n_pt_depreciation_and_amortization_map_wizard.py:0
 msgid ""
 "The company VAT must be a valid 9-digit Portuguese NIF to export Modelo 32 "
@@ -3082,6 +3157,11 @@ msgstr ""
 msgid ""
 "This field corresponds to column 6 (Acquisition or production value for tax "
 "purposes) of the Depreciation and amortization chart (Model-32)."
+msgstr ""
+
+#. module: ptplus_accounting_reports
+#: model:ir.model.fields,field_description:ptplus_accounting_reports.field_l10n_pt_trial_balance_wizard__account_code_to
+msgid "To Account"
 msgstr ""
 
 #. module: ptplus_accounting_reports

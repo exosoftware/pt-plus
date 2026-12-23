@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Sales order form: premium receipt (RP) data. The policy number goes
+        along with the other PT+ origin document references, on the Other Info
+        page -->
+    <record id="view_order_form_pt_rp" model="ir.ui.view">
+        <field name="name">view.order.form.pt.rp</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="ptplus_sale.view_order_form" />
+        <field name="arch" type="xml">
+            <field name="l10n_pt_date_issued" position="after">
+                <field
+                    name="l10n_pt_insurance_policy"
+                    invisible="fiscal_document_type_code != 'RP'"
+                    required="fiscal_document_type_code == 'RP'"
+                    readonly="state != 'draft'"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

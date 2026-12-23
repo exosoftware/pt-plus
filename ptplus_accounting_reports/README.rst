@@ -35,6 +35,49 @@ Available soon.
 Changelog
 =========
 
+1.14.0 (2026-12-17)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- The Trial Balance has a new "Hide Lines Without Movements" option, which
+  leaves out the accounts, partners and products without any debit or credit
+  in the period, even if they have an initial balance.
+
+**Improvement**
+
+- "Hide Zero Balances" in the Trial Balance now leaves out the accounts,
+  partners and products whose debits and credits of the period cancel each
+  other out, even if they have a final balance because of their initial
+  balance. The ones without movements in the period are left out as well.
+- In the account range of the Trial Balance, the end account is now required
+  once the start account is set.
+- The options of the Trial Balance stay visible, read-only, after computing
+  it, so the computed statement shows which ones were chosen.
+
+1.13.0 (2026-12-15)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- The Balance Sheet and the Profit & Loss of companies with the ESNL chart of
+  accounts can now be exported to PDF: the Balance Sheet on a form with the ESNL
+  lines laid out like the IES balance sheet for micro-entities, and the Profit &
+  Loss on the official ESNL model (Anexo 12).
+
+1.12.0 (2026-12-14)
+~~~~~~~~~~~~~~~~~~~
+
+**Features**
+
+- The Trial Balance has a new "Hide Zero Balances" option, which leaves out the
+  accounts, partners and products whose final balance is zero. An account at
+  zero is still shown when its partners have balances that cancel each other
+  out. The account groups and the total keep counting the hidden accounts.
+- The Trial Balance can be limited to a range of accounts, e.g. from 21 to 22.
+  The codes work as prefixes: up to 22 includes every account starting with 22.
+  The range is shown in the header of the PDF and Excel exports.
+
 1.11.0 (2026-11-26)
 ~~~~~~~~~~~~~~~~~~~
 

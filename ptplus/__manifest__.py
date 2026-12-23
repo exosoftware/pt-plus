@@ -7,7 +7,7 @@
 
 {
     "name": "Portugal - Invoicing",
-    "version": "20.0.5.5.0",
+    "version": "20.0.5.5.4",
     "license": "OPL-1",
     "depends": ["account", "l10n_pt", "bus", "base_report_wkhtmltox"],
     "countries": ["pt"],

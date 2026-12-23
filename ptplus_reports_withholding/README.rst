@@ -31,6 +31,16 @@ Available soon.
 Changelog
 =========
 
+1.6.2 (2026-12-10)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Monthly withholding statement: the XML now rounds each amount to the cent.
+  Before, an amount such as 1190.37 could go out as 1190.36 on its line, and
+  the AT refused the file because the total was different from the sum of the
+  lines.
+
 1.6.1 (2026-11-12)
 ~~~~~~~~~~~~~~~~~~~
 

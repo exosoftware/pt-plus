@@ -10,7 +10,7 @@
     "author": "Exo Software",
     "website": "https://exosoftware.pt",
     "category": "Localization",
-    "version": "20.0.5.1.12",
+    "version": "20.0.5.1.13",
     "depends": ["sale_management", "ptplus_saft"],
     "data": [
         "data/ir_sequence.xml",

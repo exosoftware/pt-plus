@@ -154,6 +154,14 @@ Known issues / Roadmap
 Changelog
 =========
 
+5.2.3 (2026-12-22)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Corrected the two creation date fields of the Cash Flow Statement PDF form,
+  whose definition was not valid.
+
 5.2.2 (2026-10-13)
 ~~~~~~~~~~~~~~~~~~
 

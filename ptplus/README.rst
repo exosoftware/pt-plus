@@ -53,6 +53,48 @@ Available soon.
 Changelog
 =========
 
+5.5.4 (2026-12-22)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- Exporting the statements and tax returns to PDF, and printing documents with
+  the draft or training watermark, no longer fail on servers with Python 3.13
+  or later. PT+ now uses the same PDF library as Odoo, and PyPDF2 no longer has
+  to be installed separately.
+
+5.5.3 (2026-12-22)
+~~~~~~~~~~~~~~~~~~
+
+**Improvement**
+
+- When invoices are used as delivery documents, confirming an invoice with no
+  unloading address now uses its delivery address as the unloading address,
+  so the invoice PDF and the SAF-T show the actual delivery place instead of
+  the customer's address. An unloading address filled in by the user is kept.
+
+5.5.2 (2026-12-10)
+~~~~~~~~~~~~~~~~~~
+
+**Improvement**
+
+- In the "Extracomunitário" fiscal position, the purchase tax "IVA 23% AQ.
+  (OS)" is now also replaced by "IVA 23% AQ. EXTRAC. (OS) ALDP", for the
+  acquisition of services from outside the European Union with VAT self-assessed
+  by the buyer. The tax "IVA 23% AQ. EXTRAC. (OS) ALDP" is now active and
+  belongs only to the "Extracomunitário" fiscal position.
+
+5.5.1 (2026-12-09)
+~~~~~~~~~~~~~~~~~~
+
+**Bugfixes**
+
+- The QR code of a document with several taxes of the same VAT rate (for
+  example goods and services, both at 23%) now has one taxable base and one
+  VAT amount for that rate, with the accumulated totals, as the technical
+  specification of the tax authority requires. Before, the QR code repeated
+  the base and the VAT amount for each tax.
+
 5.4.1 (2026-11-26)
 ~~~~~~~~~~~~~~~~~~
 
